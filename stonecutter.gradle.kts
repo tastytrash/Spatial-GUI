@@ -29,19 +29,20 @@ stonecutter parameters {
         }
 
         string(current.parsed < "1.21.11") {
-            replace("net.minecraft.resources.Identifier", "net.minecraft.resources.ResourceLocation")
-            replace("Identifier", "ResourceLocation")
             replace(".grabOrReleaseMouse(mc.getWindow(), ", ".grabOrReleaseMouse(mc.getWindow().getWindow(), ")
             replace("invertMouseY()", "invertYMouse()")
-        }
-
-        string(current.parsed < "1.21.11") {
-            replace(
-                "me.shedaniel.autoconfig.AutoConfigClient.getConfigScreen", "me.shedaniel.autoconfig.AutoConfig.getConfigScreen")
+            replace("me.shedaniel.autoconfig.AutoConfigClient.getConfigScreen", "me.shedaniel.autoconfig.AutoConfig.getConfigScreen")
         }
 
         string(current.parsed > "26.3") {
             replace("Mth.clamp", "Math.clamp")
+        }
+
+        regex(current.parsed < "1.21.11") {
+            replace(
+                "\\bIdentifier\\b", "ResourceLocation",
+                "\\bResourceLocation\\b", "Identifier"
+            )
         }
 
         regex(current.parsed <= "1.21.11") {

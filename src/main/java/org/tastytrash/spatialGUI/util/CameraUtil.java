@@ -85,7 +85,7 @@ public class CameraUtil {
         /*return Minecraft.getInstance().gameRenderer.getMainCamera().getFov();
         *///?} else {
         return ConfigManager.config().overrideFov
-                ? (float) ConfigManager.config().targetFov
+                ? ConfigManager.config().getEffectiveTargetFov()
                 : (float) (int) Minecraft.getInstance().options.fov().get();
         //?}
     }

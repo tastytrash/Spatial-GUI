@@ -729,7 +729,7 @@ public abstract class GameRendererMixin {
         float blend = renderer.getFovOverrideBlend();
         if (blend <= 0f) return original;
 
-        return Mth.lerp(blend, original, (float) ConfigManager.config().targetFov);
+        return Mth.lerp(blend, original, ConfigManager.config().getEffectiveTargetFov());
     }
 
     @Inject(method = "render", at = @At("HEAD"))
@@ -791,7 +791,7 @@ public class GameRendererMixin {
         float blend = renderer.getFovOverrideBlend();
         if (blend <= 0f) return original;
 
-        return Mth.lerp(blend, original, ConfigManager.config().targetFov);
+        return Mth.lerp(blend, original, ConfigManager.config().getEffectiveTargetFov());
     }
 
     @Inject(method = "render", at = @At("HEAD"))

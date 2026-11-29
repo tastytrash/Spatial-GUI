@@ -1,6 +1,7 @@
 package org.tastytrash.spatialGUI.config;
 
 import dev.isxander.yacl3.api.*;
+import dev.isxander.yacl3.api.controller.CyclingListControllerBuilder;
 import dev.isxander.yacl3.api.controller.DoubleSliderControllerBuilder;
 import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
@@ -9,6 +10,7 @@ import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.tastytrash.spatialGUI.compat.RecipeViewerCompat;
 import org.tastytrash.spatialGUI.compat.ShaderCompat;
@@ -21,12 +23,10 @@ import net.fabricmc.loader.api.FabricLoader;
 /*import net.minecraftforge.fml.loading.FMLPaths;
  *///?}
 //? if >=1.21.11 {
-import net.minecraft.resources.Identifier;
 import org.tastytrash.spatialGUI.editor.EditorMode;
 //?} else {
-/*import net.minecraft.resources.Identifier;
-import org.tastytrash.spatialGUI.editor.EditorMode;
-        *///?}
+/*import org.tastytrash.spatialGUI.editor.EditorMode;
+*///?}
 import java.util.ArrayList;
 import java.util.List;
 
@@ -150,12 +150,18 @@ public class SpatialGUIConfig {
     // size 
     @SerialEntry
     @AutoGen(category = "appearance", group = "size")
-    @IntSlider(min = 25, max = 100, step = 1)
+    @IntSlider(min = 25, max = 100, step = 1
+    //? if >=26.1.2
+            , format = "%d%%"
+    )
     public int renderScalePercent = 100;
 
     @SerialEntry
     @AutoGen(category = "appearance", group = "size")
-    @DoubleSlider(min = 1.0, max = 3.0, step = 0.05)
+    @DoubleField(min = 1.0, max = 3.0
+    //? if >=26.1.2
+            , format = "%.2f×"
+    )
     public double recipeBookShrinkFactor = 1.5;
 
     // texture
@@ -239,12 +245,18 @@ public class SpatialGUIConfig {
 
     @SerialEntry
     @AutoGen(category = "appearance", group = "firstPersonHands")
-    @DoubleSlider(min = 0.25, max = 2.5, step = 0.05)
+    @DoubleField(min = 0.25, max = 2.5
+    //? if >=26.1.2
+            , format = "%.2f×"
+    )
     public double handPokeStrength = 1.0;
 
     @SerialEntry
     @AutoGen(category = "appearance", group = "firstPersonHands")
-    @IntSlider(min = 50, max = 500, step = 10)
+    @IntSlider(min = 50, max = 500, step = 10
+    //? if >=26.1.2
+            , format = "%d ms"
+    )
     public int handPokeDurationMs = 150;
 
     // dropShadow
@@ -260,17 +272,26 @@ public class SpatialGUIConfig {
 
     @SerialEntry
     @AutoGen(category = "appearance", group = "dropShadow")
-    @DoubleSlider(min = -0.05, max = 0.05, step = 0.001)
+    @DoubleField(min = -0.05, max = 0.05
+    //? if >=26.1.2
+            , format = "%.3f blocks"
+    )
     public double dropShadowHorizontalOffset = 0.008;
 
     @SerialEntry
     @AutoGen(category = "appearance", group = "dropShadow")
-    @DoubleSlider(min = -0.05, max = 0.05, step = 0.001)
+    @DoubleField(min = -0.05, max = 0.05
+    //? if >=26.1.2
+            , format = "%.3f blocks"
+    )
     public double dropShadowVerticalOffset = -0.012;
 
     @SerialEntry
     @AutoGen(category = "appearance", group = "dropShadow")
-    @DoubleSlider(min = 0.0, max = 0.05, step = 0.001)
+    @DoubleField(min = 0.0, max = 0.05
+    //? if >=26.1.2
+            , format = "%.3f blocks"
+    )
     public double dropShadowDepthOffset = 0.002;
 
     // lighting
@@ -281,7 +302,10 @@ public class SpatialGUIConfig {
 
     @SerialEntry
     @AutoGen(category = "appearance", group = "lighting")
-    @DoubleSlider(min = 0.0, max = 120.0, step = 1.0)
+    @DoubleField(min = 0.0, max = 120.0
+    //? if >=26.1.2
+            , format = "%.0f"
+    )
     public double lightingTintStrength = 50.0;
 
     // ===========
@@ -295,37 +319,58 @@ public class SpatialGUIConfig {
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "screen")
-    @IntSlider(min = -180, max = 180, step = 1)
+    @IntField(min = -180, max = 180
+    //? if >=26.1.2
+            , format = "%d°"
+    )
     public int thirdPersonCurvedScreenArcDegrees = 30;
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "screen")
-    @DoubleSlider(min = 0.1, max = 10.0, step = 0.05)
+    @DoubleField(min = 0.1, max = 10.0
+    //? if >=26.1.2
+            , format = "%.2f blocks"
+    )
     public double screenDistance = 2.5;
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "screen")
-    @DoubleSlider(min = -5.0, max = 5.0, step = 0.05)
+    @DoubleField(min = -5.0, max = 5.0
+    //? if >=26.1.2
+            , format = "%.2f blocks"
+    )
     public double screenSideOffset = -0.6;
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "screen")
-    @DoubleSlider(min = -3.0, max = 3.0, step = 0.05)
+    @DoubleField(min = -3.0, max = 3.0
+    //? if >=26.1.2
+            , format = "%.2f blocks"
+    )
     public double screenHeightOffset = -0.4;
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "screen")
-    @DoubleSlider(min = -360.0, max = 360.0, step = 1.0)
+    @DoubleField(min = -360.0, max = 360.0
+    //? if >=26.1.2
+            , format = "%.0f°"
+    )
     public double screenYawOffset = 160.0;
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "screen")
-    @DoubleSlider(min = -90.0, max = 90.0, step = 1.0)
+    @DoubleField(min = -90.0, max = 90.0
+    //? if >=26.1.2
+            , format = "%.0f°"
+    )
     public double screenPitchOffset = 0.0;
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "screen")
-    @DoubleSlider(min = 0.5, max = 10.0, step = 0.05)
+    @DoubleField(min = 0.5, max = 10.0
+    //? if >=26.1.2
+            , format = "%.2f×"
+    )
     public double screenScale = 3.5;
 
     @SerialEntry
@@ -333,38 +378,59 @@ public class SpatialGUIConfig {
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "screen")
-    @DoubleSlider(min = -2.0, max = 2.0, step = 0.05)
+    @DoubleField(min = -2.0, max = 2.0
+    //? if >=26.1.2
+            , format = "%.2f blocks"
+    )
     public double elytraFlyingSideOffset = -0.5;
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "screen")
-    @DoubleSlider(min = -2.0, max = 2.0, step = 0.05)
+    @DoubleField(min = -2.0, max = 2.0
+    //? if >=26.1.2
+            , format = "%.2f blocks"
+    )
     public double elytraFlyingHeightOffset = -0.4;
 
     // camera 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "camera")
-    @DoubleSlider(min = 0.5, max = 6.0, step = 0.05)
+    @DoubleField(min = 0.5, max = 6.0
+    //? if >=26.1.2
+            , format = "%.2f blocks"
+    )
     public double cameraDistance = 1.7;
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "camera")
-    @DoubleSlider(min = -4.0, max = 4.0, step = 0.05)
+    @DoubleField(min = -4.0, max = 4.0
+    //? if >=26.1.2
+            , format = "%.2f blocks"
+    )
     public double cameraSideOffset = -1.2;
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "camera")
-    @DoubleSlider(min = -1.0, max = 4.0, step = 0.05)
+    @DoubleField(min = -1.0, max = 4.0
+    //? if >=26.1.2
+            , format = "%.2f blocks"
+    )
     public double cameraHeightOffset = 1.5;
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "camera")
-    @DoubleSlider(min = -180.0, max = 180.0, step = 1.0)
+    @DoubleField(min = -180.0, max = 180.0
+    //? if >=26.1.2
+            , format = "%.0f°"
+    )
     public double cameraOrbitYaw = 0.0;
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "camera")
-    @DoubleSlider(min = -90.0, max = 90.0, step = 1.0)
+    @DoubleField(min = -90.0, max = 90.0
+    //? if >=26.1.2
+            , format = "%.0f°"
+    )
     public double cameraTargetPitch = 10.0;
 
     @SerialEntry
@@ -400,22 +466,34 @@ public class SpatialGUIConfig {
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "avatar")
-    @DoubleSlider(min = -180.0, max = 180.0, step = 1.0)
+    @DoubleField(min = -180.0, max = 180.0
+    //? if >=26.1.2
+            , format = "%.0f°"
+    )
     public double avatarBaseYawOffset = 30.0;
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "avatar")
-    @DoubleSlider(min = -180.0, max = 180.0, step = 1.0)
+    @DoubleField(min = -180.0, max = 180.0
+    //? if >=26.1.2
+            , format = "%.0f°"
+    )
     public double avatarBodyRotationOffset = 20.0;
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "avatar")
-    @IntSlider(min = 0, max = 90, step = 1)
+    @IntField(min = 0, max = 90
+    //? if >=26.1.2
+            , format = "%d°"
+    )
     public int avatarMaxYawOffset = 40;
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "avatar")
-    @IntSlider(min = 0, max = 90, step = 1)
+    @IntField(min = 0, max = 90
+    //? if >=26.1.2
+            , format = "%d°"
+    )
     public int avatarMaxPitchOffset = 25;
 
     @SerialEntry
@@ -437,12 +515,18 @@ public class SpatialGUIConfig {
     // transition 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "transition")
-    @IntSlider(min = 1, max = 5000, step = 10)
+    @IntSlider(min = 1, max = 5000, step = 10
+    //? if >=26.1.2
+            , format = "%d ms"
+    )
     public int transitionDurationMs = 300;
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "transition")
-    @IntSlider(min = 0, max = 100, step = 1)
+    @IntSlider(min = 0, max = 100, step = 1
+    //? if >=26.1.2
+            , format = "%d%%"
+    )
     public int transitionSkipPercentage = 15;
 
     // ===========
@@ -457,37 +541,58 @@ public class SpatialGUIConfig {
 
     @SerialEntry
     @AutoGen(category = "firstPerson", group = "screen")
-    @IntSlider(min = -180, max = 180, step = 1)
+    @IntField(min = -180, max = 180
+    //? if >=26.1.2
+            , format = "%d°"
+    )
     public int curvedScreenArcDegrees = 30;
 
     @SerialEntry
     @AutoGen(category = "firstPerson", group = "screen")
-    @DoubleSlider(min = 0.1, max = 10.0, step = 0.05)
+    @DoubleField(min = 0.1, max = 10.0
+    //? if >=26.1.2
+            , format = "%.2f blocks"
+    )
     public double firstPersonScreenDistance = 1.5;
 
     @SerialEntry
     @AutoGen(category = "firstPerson", group = "screen")
-    @DoubleSlider(min = -3.0, max = 3.0, step = 0.05)
+    @DoubleField(min = -3.0, max = 3.0
+    //? if >=26.1.2
+            , format = "%.2f blocks"
+    )
     public double firstPersonScreenSideOffset = 0.0;
 
     @SerialEntry
     @AutoGen(category = "firstPerson", group = "screen")
-    @DoubleSlider(min = -3.0, max = 3.0, step = 0.05)
+    @DoubleField(min = -3.0, max = 3.0
+    //? if >=26.1.2
+            , format = "%.2f blocks"
+    )
     public double firstPersonScreenHeightOffset = 0.0;
 
     @SerialEntry
     @AutoGen(category = "firstPerson", group = "screen")
-    @DoubleSlider(min = -360.0, max = 360.0, step = 1.0)
+    @DoubleField(min = -360.0, max = 360.0
+    //? if >=26.1.2
+            , format = "%.0f°"
+    )
     public double firstPersonScreenYawOffset = 180.0;
 
     @SerialEntry
     @AutoGen(category = "firstPerson", group = "screen")
-    @DoubleSlider(min = -90.0, max = 90.0, step = 1.0)
+    @DoubleField(min = -90.0, max = 90.0
+    //? if >=26.1.2
+            , format = "%.0f°"
+    )
     public double firstPersonScreenPitchOffset = 0.0;
 
     @SerialEntry
     @AutoGen(category = "firstPerson", group = "screen")
-    @DoubleSlider(min = 0.5, max = 10.0, step = 0.05)
+    @DoubleField(min = 0.5, max = 10.0
+    //? if >=26.1.2
+            , format = "%.2f×"
+    )
     public double firstPersonScreenScale = 1.8;
 
     // camera 
@@ -514,7 +619,10 @@ public class SpatialGUIConfig {
 
     @SerialEntry
     @AutoGen(category = "firstPerson", group = "controls")
-    @IntSlider(min = 0, max = 90, step = 1)
+    @IntField(min = 0, max = 90
+    //? if >=26.1.2
+            , format = "%d°"
+    )
     public int firstPersonPitchClamp = 40;
 
     @SerialEntry
@@ -538,7 +646,10 @@ public class SpatialGUIConfig {
 
     @SerialEntry
     @AutoGen(category = "animations", group = "fade")
-    @IntSlider(min = 0, max = 1000, step = 10)
+    @IntSlider(min = 0, max = 1000, step = 10
+    //? if >=26.1.2
+            , format = "%d ms"
+    )
     public int fadeDurationMs = 150;
 
     // scale 
@@ -549,12 +660,18 @@ public class SpatialGUIConfig {
 
     @SerialEntry
     @AutoGen(category = "animations", group = "scale")
-    @IntSlider(min = 50, max = 1000, step = 10)
+    @IntSlider(min = 50, max = 1000, step = 10
+    //? if >=26.1.2
+            , format = "%d ms"
+    )
     public int openAnimationDurationMs = 300;
 
     @SerialEntry
     @AutoGen(category = "animations", group = "scale")
-    @IntSlider(min = 1, max = 100, step = 1)
+    @IntSlider(min = 1, max = 100, step = 1
+    //? if >=26.1.2
+            , format = "%d%%"
+    )
     public int animationStartScalePercent = 75;
 
     @SerialEntry
@@ -576,15 +693,33 @@ public class SpatialGUIConfig {
     // fov
     // ====
     // override 
-    @MasterTickBox(value = {"targetFov", "fovLerpSpeed"})
+    @MasterTickBox(value = {"fovLerpSpeed", "targetFov", "targetFovPercent"})
     @SerialEntry
     @AutoGen(category = "fov", group = "override")
     public boolean overrideFov = false;
 
     @SerialEntry
     @AutoGen(category = "fov", group = "override")
+    @EnumCycler
+    public FovOverrideMode fovOverrideMode = FovOverrideMode.ABSOLUTE;
+
+    public enum FovOverrideMode {
+        ABSOLUTE,
+        PERCENTAGE
+    }
+
+    @SerialEntry
+    @AutoGen(category = "fov", group = "override")
     @IntSlider(min = 30, max = 110, step = 1)
     public int targetFov = 70;
+
+    @SerialEntry
+    @AutoGen(category = "fov", group = "override")
+    @IntSlider(min = 50, max = 125, step = 1
+    //? if >=26.1.2
+            , format = "%d%%"
+    )
+    public int targetFovPercent = 100;
 
     @SerialEntry
     @AutoGen(category = "fov", group = "override")
@@ -605,30 +740,48 @@ public class SpatialGUIConfig {
 
     @SerialEntry
     @AutoGen(category = "fov", group = "autoScale")
-    @DoubleSlider(min = 30.0, max = 110.0, step = 1.0)
+    @DoubleField(min = 30.0, max = 110.0
+    //? if >=26.1.2
+            , format = "%.0f"
+    )
     public double autoScaleBaselineFov = 70.0;
 
     @SerialEntry
     @AutoGen(category = "fov", group = "autoScale")
-    @DoubleSlider(min = 0.1, max = 3.0, step = 0.05)
+    @DoubleField(min = 0.1, max = 3.0
+    //? if >=26.1.2
+            , format = "%.2f×"
+    )
     public double autoScaleScreenPower = 1.2;
 
     @SerialEntry
     @AutoGen(category = "fov", group = "autoScale")
-    @DoubleSlider(min = -2.0, max = 2.0, step = 0.05)
+    @DoubleField(min = -2.0, max = 2.0
+    //? if >=26.1.2
+            , format = "%.2f×"
+    )
     public double autoScaleSideOffsetMultiplier = -0.3;
 
     @SerialEntry
     @AutoGen(category = "fov", group = "autoScale")
-    @DoubleSlider(min = 0.1, max = 3.0, step = 0.05)
+    @DoubleField(min = 0.1, max = 3.0
+    //? if >=26.1.2
+            , format = "%.2f×"
+    )
     public double autoScaleDistanceMultiplier = 0.8;
 
     @SerialEntry
     @AutoGen(category = "fov", group = "autoScale")
-    @DoubleSlider(min = 0.1, max = 2.0, step = 0.01)
+    @DoubleField(min = 0.1, max = 2.0
+    //? if >=26.1.2
+            , format = "%.2f×"
+    )
     public double autoScaleThirdPersonScreenMultiplier = 0.82;
 
     // non-config variables
+    @SerialEntry
+    public String activePreset = PresetManager.DEFAULT_ID;
+
     @SerialEntry
     public boolean editorIntroSeen = false;
 
@@ -647,6 +800,14 @@ public class SpatialGUIConfig {
         }
         Minecraft mc = Minecraft.getInstance();
         return mc.getWindow().calculateScale(mc.options.guiScale().get(), mc.isEnforceUnicode());
+    }
+
+    public float getEffectiveTargetFov() {
+        if (fovOverrideMode == FovOverrideMode.PERCENTAGE) {
+            float baseFov = (float) Minecraft.getInstance().options.fov().get();
+            return baseFov * (targetFovPercent / 100f);
+        }
+        return (float) targetFov;
     }
 
 
@@ -737,10 +898,26 @@ public class SpatialGUIConfig {
                 })
                 .build();
 
+        PresetManager.reload();
+        List<String> presetIds = PresetManager.names();
+        String currentPreset = HANDLER.instance().activePreset;
+        if (!presetIds.contains(currentPreset)) presetIds.add(0, currentPreset);
+        String[] chosenPreset = {null};
+
+        Option<String> presetOption = Option.<String>createBuilder()
+                .name(Component.translatable("yacl3.spatial-gui.config.preset"))
+                .description(OptionDescription.of(Component.translatable("yacl3.spatial-gui.config.preset.description")))
+                .binding(PresetManager.DEFAULT_ID, () -> HANDLER.instance().activePreset, v -> chosenPreset[0] = v)
+                .controller(o -> CyclingListControllerBuilder.create(o)
+                        .values(presetIds)
+                        .formatValue(id -> Component.translatableWithFallback("spatial-gui.preset." + id, id)))
+                .build();
+
         List<ConfigCategory> categories = new ArrayList<>(generated.categories());
 
         ConfigCategory.Builder builder = copyCategory(categories.get(0), null);
         builder.option(openEditor);
+        builder.option(presetOption);
 
         if (RecipeViewerCompat.isRecipeViewerLoaded()) {
             builder.option(Option.<Double>createBuilder()
@@ -759,7 +936,13 @@ public class SpatialGUIConfig {
         return YetAnotherConfigLib.createBuilder()
                 .title(generated.title())
                 .categories(categories)
-                .save(generated.saveFunction())
+                .save(() -> {
+                    generated.saveFunction().run();
+                    if (chosenPreset[0] != null && !chosenPreset[0].equals(HANDLER.instance().activePreset)) {
+                        PresetManager.apply(chosenPreset[0]);
+                        Minecraft.getInstance().execute(() -> Minecraft.getInstance().setScreen(createScreen(parent)));
+                    }
+                })
                 .build()
                 .generateScreen(parent);
     }

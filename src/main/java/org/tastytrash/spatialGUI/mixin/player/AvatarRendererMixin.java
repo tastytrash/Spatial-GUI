@@ -88,7 +88,7 @@ public class AvatarRendererMixin {
         }
 
         float t = Mth.clamp((now - openStartNanos) / 1000000f / ConfigManager.config().openAnimationDurationMs, 0f, 1f);
-        float open = 1f - (1f - t) * (1f - t) * (1f - t);
+        float open = ConfigManager.config().transitionSkipPercentage >= 100 ? 1f : 1f - (1f - t) * (1f - t) * (1f - t);
 
         shownBody = Mth.rotLerp(open, vanillaBody, targetBody);
         shownYaw = Mth.rotLerp(open, vanillaYaw, smoothedYaw);

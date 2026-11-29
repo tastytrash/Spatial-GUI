@@ -35,9 +35,9 @@ public final class ConfigProfiles {
     private final Rules rules;
     private String linked;
 
-    record Profile(Map<Field, Object> setting) {
-        void applyTo(SpatialGUIConfig config) throws IllegalAccessException {
-            for (var e : setting.entrySet()) e.getKey().set(config, e.getValue());
+    public record Profile(Map<Field, Object> settings) {
+        public void applyTo(SpatialGUIConfig config) throws IllegalAccessException {
+            for (var e : settings.entrySet()) e.getKey().set(config, e.getValue());
         }
     }
 
@@ -123,7 +123,7 @@ public final class ConfigProfiles {
 
     public void refreshProfile(String name, SpatialGUIConfig config) {
         Profile profile = profiles.get(name);
-        if (profile != null) profile.setting().putAll(profileSettingsOf(config));
+        if (profile != null) profile.settings().putAll(profileSettingsOf(config));
     }
 
     public String getScreenProfile(String screenClass) {
@@ -207,7 +207,7 @@ public final class ConfigProfiles {
         JsonObject profilesObj = new JsonObject();
         for (var profile : profiles.entrySet()) {
             JsonObject values = new JsonObject();
-            for (var setting : profile.getValue().setting().entrySet()) {
+            for (var setting : profile.getValue().settings().entrySet()) {
                 values.add(setting.getKey().getName(), GSON.toJsonTree(setting.getValue()));
             }
             profilesObj.add(profile.getKey(), values);
@@ -232,7 +232,7 @@ public final class ConfigProfiles {
 
         Map<String, Profile> profiles = new LinkedHashMap<>();
         for (Map.Entry<String, JsonElement> e : obj.getAsJsonObject("profiles").entrySet()) {
-            profiles.put(e.getKey(), new Profile(convert(e.getKey(), e.getValue().getAsJsonObject())));
+            profiles.put(e.getKey(), new Profile(parseSettings(e.getKey(), e.getValue().getAsJsonObject())));
         }
 
         Map<String, String> rules = new LinkedHashMap<>();
@@ -256,13 +256,13 @@ public final class ConfigProfiles {
         return result;
     }
 
-    private static Map<Field, Object> convert(String profile, JsonObject profileObj) {
-        if (profileObj.has("guiScale") && !profileObj.has("overrideGuiScale")) {
-            profileObj.addProperty("overrideGuiScale", true);
+    static Map<Field, Object> parseSettings(String label, JsonObject json) {
+        if (json.has("guiScale") && !json.has("overrideGuiScale")) {
+            json.addProperty("overrideGuiScale", true);
         }
 
         Map<Field, Object> values = new LinkedHashMap<>();
-        for (Map.Entry<String, JsonElement> e : profileObj.entrySet()) {
+        for (Map.Entry<String, JsonElement> e : json.entrySet()) {
             String key = e.getKey();
 
             try {
@@ -272,14 +272,14 @@ public final class ConfigProfiles {
 
                 Object value = GSON.fromJson(e.getValue(), field.getType());
                 if (value == null) {
-                    SpatialGUI.LOGGER.warn("profile '{}': no usable value for '{}'", profile, key);
+                    SpatialGUI.LOGGER.warn("profile '{}': no usable value for '{}'", label, key);
                     continue;
                 }
                 values.put(field, value);
             } catch (NoSuchFieldException ex) {
-                SpatialGUI.LOGGER.warn("profile '{}': unknown setting '{}'", profile, key);
+                SpatialGUI.LOGGER.warn("profile '{}': unknown settings '{}'", label, key);
             } catch (RuntimeException ex) {
-                SpatialGUI.LOGGER.warn("profile '{}': couldn't read value for '{}'", profile, key);
+                SpatialGUI.LOGGER.warn("profile '{}': couldn't read value for '{}'", label, key);
             }
         }
         return values;
@@ -289,7 +289,7 @@ public final class ConfigProfiles {
             // Spatial GUI screen profiles
             //
             // A profile is a group of settings overrides. This is mainly for modpack creators or advanced users.
-            // Any other setting not included in a profile uses your normal Spatial GUI config settings.
+            // Any other settings not included in a profile uses your normal Spatial GUI config settings.
             //
             // "rules" decides which screens use which profile. For each screen, the first match overrides:
             //   1. exact class name   "net.minecraft.client.gui.screens.inventory.CraftingScreen"

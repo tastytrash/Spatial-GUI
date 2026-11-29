@@ -97,7 +97,7 @@ public final class RenderUtil {
         currentFov = Minecraft.getInstance().gameRenderer.getMainCamera().getFov();
         //?} else {
         /*if (ConfigManager.config().overrideFov) {
-            currentFov = (float) ConfigManager.config().targetFov;
+            currentFov = ConfigManager.config().getEffectiveTargetFov();
         } else {
             currentFov = (float) ((GameRendererInvoker) Minecraft.getInstance().gameRenderer)
                     .spatialGUI$getFov(Minecraft.getInstance().gameRenderer.getMainCamera(),

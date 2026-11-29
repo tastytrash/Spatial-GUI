@@ -1,6 +1,7 @@
 package org.tastytrash.spatialGUI.mixin.render;
 
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.level.BlockGetter;
 import org.tastytrash.spatialGUI.config.ConfigManager;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.client.Camera;
@@ -95,7 +96,7 @@ public abstract class CameraMixin {
         if (renderer == null) return original;
         float factor = renderer.getFovOverrideBlend();
         if (factor <= 0f) return original;
-        return MathUtil.lerp(original, ConfigManager.config().targetFov, factor);
+        return MathUtil.lerp(original, ConfigManager.config().getEffectiveTargetFov(), factor);
     }
     //?}
 
