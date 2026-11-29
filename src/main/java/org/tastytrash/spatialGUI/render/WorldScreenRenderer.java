@@ -115,7 +115,6 @@ public class WorldScreenRenderer {
     private int meshQuadCount = 1;
     /** Quads the curved screen is split into. */
     private static final int CURVED_SEGMENTS = 32;
-    private static final int SHADOW_TAPS = 12;
     private long screenOpenTimeMs = 0;
     private float passAlpha = 1f;
     private static boolean isRecipeBookOpen = false;
@@ -261,21 +260,15 @@ public class WorldScreenRenderer {
         int lightingTint = computeLightingTint();
         boolean curved = isCurvedScreenActive(isFirstPerson);
         float arcRadians = (float) Math.toRadians(isFirstPerson ? config.curvedScreenArcDegrees : config.thirdPersonCurvedScreenArcDegrees);
-        float softness = (float) config.dropShadowSoftness;
-        int taps = !config.dropShadowEnabled || passAlpha != 1f ? 0 : softness > 0 ? SHADOW_TAPS : 1;
-        int tapAlpha = taps <= 1 ? config.dropShadowAlpha : Math.round(255 * (1 - (float) Math.pow(1 - Math.min(config.dropShadowAlpha / 255.0F, 0.92F), 1.0 / taps)));
 
-        for (int i = 0; i < taps; i++) {
-            float angle = i * 2.4F;
-            float radius = softness * (float) Math.sqrt((i + 0.5F) / taps);
-            float offsetX = (float) config.dropShadowHorizontalOffset + radius * (float) Math.cos(angle);
-            float offsetY = (float) config.dropShadowVerticalOffset + radius * (float) Math.sin(angle);
-            float scale = (float) config.dropShadowScaleMultiplier;
-            Matrix4f tapPose = new Matrix4f(pose).translate(offsetX, offsetY, (float) -config.dropShadowDepthOffset).scale(scale, scale, scale);
+        if (config.dropShadowEnabled && passAlpha == 1f) {
+            float offsetX = (float) config.dropShadowHorizontalOffset;
+            float offsetY = (float) config.dropShadowVerticalOffset;
+            Matrix4f tapPose = new Matrix4f(pose).translate(offsetX, offsetY, (float) -config.dropShadowDepthOffset);
             if (curved) {
-                RenderUtil.addCurvedScreenQuad(buffer, tapPose, aspect, arcRadians, CURVED_SEGMENTS, 0, tapAlpha);
+                RenderUtil.addCurvedScreenQuad(buffer, tapPose, aspect, arcRadians, CURVED_SEGMENTS, 0, config.dropShadowAlpha);
             } else {
-                RenderUtil.addScreenQuad(buffer, tapPose, aspect, 0, tapAlpha);
+                RenderUtil.addScreenQuad(buffer, tapPose, aspect, 0, config.dropShadowAlpha);
             }
         }
 
@@ -284,7 +277,7 @@ public class WorldScreenRenderer {
         } else {
             RenderUtil.addScreenQuad(buffer, pose, aspect, lightingTint, config.screenAlpha);
         }
-        meshQuadCount = (taps + 1) * (curved ? CURVED_SEGMENTS : 1);
+        meshQuadCount = (config.dropShadowEnabled && passAlpha == 1f ? 2 : 1) * (curved ? CURVED_SEGMENTS : 1);
     }
 
     /** Saves the projection and camera pose from the world render. */

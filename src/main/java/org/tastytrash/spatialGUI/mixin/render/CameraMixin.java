@@ -5,10 +5,8 @@ import org.tastytrash.spatialGUI.config.ConfigManager;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -19,7 +17,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.tastytrash.spatialGUI.SpatialGUI;
 import org.tastytrash.spatialGUI.compat.InvMoveCompat;
 import org.tastytrash.spatialGUI.editor.EditorMode;
 import org.tastytrash.spatialGUI.mixin.accessor.MouseHandlerAccessor;
@@ -30,7 +27,7 @@ import org.tastytrash.spatialGUI.util.MathUtil;
 import org.tastytrash.spatialGUI.util.MouseHandlerUtil;
 import org.tastytrash.spatialGUI.util.CameraUtil;
 
-@Mixin(Camera.class)
+@Mixin(value = Camera.class, priority = 500)
 public abstract class CameraMixin {
 
     @Shadow private Entity entity;
@@ -148,6 +145,7 @@ public abstract class CameraMixin {
             }
 
             this.applyCameraUpdate(newTargetPos, newTargetYRot, newTargetXRot, isFirstPerson);
+            if (isFirstPerson) renderer.recordBaseCameraRotation(newTargetYRot, newTargetXRot);
             SpatialGUIClient.setScreenAnchorDelta(newTargetPos.subtract(position));
             lastOffset = position.subtract(MathUtil.lerpEntityPosition(this.entity, partialTicks));
             lastYRot = yRot;

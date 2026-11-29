@@ -198,8 +198,6 @@ public class SpatialGUIClient {
             toggle = ConfigManager.config().inventory;
         } else if (screen instanceof AbstractContainerScreen<?>) {
             toggle = ConfigManager.config().containers;
-        } else if (screen instanceof PauseScreen) {
-            toggle = ConfigManager.config().pauseScreen;
         } else {
             categorized = false;
             toggle = false;

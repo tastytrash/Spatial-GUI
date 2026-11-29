@@ -5,13 +5,13 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector2d;
 import org.tastytrash.spatialGUI.client.SpatialGUIClient;
 import org.tastytrash.spatialGUI.compat.ControlifyCompat;
+import org.tastytrash.spatialGUI.compat.HandycamCompat;
 import org.tastytrash.spatialGUI.compat.ShaderCompat;
 import org.tastytrash.spatialGUI.config.ConfigManager;
 import org.tastytrash.spatialGUI.editor.EditorGizmo;
@@ -85,6 +85,8 @@ public class SpatialGUIRenderer {
     private float anchoredPitch;
     /** Player rotation saved before snapping to the camera angle on close (first-person only), restored if swapping. */
     private float[] preSnapState;
+    private float baseCameraYaw = Float.NaN;
+    private float baseCameraPitch = Float.NaN;
 
     private float fovProgress = 0f;
     private long lastFovUpdateNano = 0L;
@@ -253,8 +255,14 @@ public class SpatialGUIRenderer {
         preSnapState = null;
         if (wasEffectiveFirstPerson && ConfigManager.config().keepFirstPersonCameraAngle && player != null) {
             preSnapState = captureRotation(player);
-            applyCameraSnap(player, cameraYaw(), cameraPitch());
+            if (!Float.isNaN(baseCameraYaw)) {
+                applyCameraSnap(player, baseCameraYaw, baseCameraPitch);
+            } else {
+                applyCameraSnap(player, cameraYaw(), cameraPitch());
+            }
         }
+        baseCameraYaw = Float.NaN;
+        baseCameraPitch = Float.NaN;
     }
 
     private void finishClosing() {
@@ -298,6 +306,7 @@ public class SpatialGUIRenderer {
         player.xBob = s[5];
         player.yBobO = s[6];
         player.xBobO = s[7];
+        HandycamCompat.syncRotation(player);
     }
 
     private static void applyCameraSnap(LocalPlayer player, float cameraYaw, float cameraPitch) {
@@ -305,11 +314,17 @@ public class SpatialGUIRenderer {
         player.setXRot(cameraPitch);
         player.yRotO = cameraYaw;
         player.xRotO = cameraPitch;
+        HandycamCompat.syncRotation(player);
     }
 
     private void releaseRotationAnchor() {
         rotationAnchored = false;
         anchorReleasedFrame = frameCounter;
+    }
+
+    public void recordBaseCameraRotation(float yaw, float pitch) {
+        baseCameraYaw = yaw;
+        baseCameraPitch = pitch;
     }
 
     /** @return the anchored rotation, or the player's current rotation if not anchored */

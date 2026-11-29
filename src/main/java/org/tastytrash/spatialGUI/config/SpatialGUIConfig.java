@@ -123,11 +123,6 @@ public class SpatialGUIConfig {
     @SerialEntry
     @AutoGen(category = "screens", group = "screenTypes")
     @TickBox
-    public boolean pauseScreen = false;
-
-    @SerialEntry
-    @AutoGen(category = "screens", group = "screenTypes")
-    @TickBox
     public boolean allScreens = false;
 
     @SerialEntry
@@ -253,25 +248,15 @@ public class SpatialGUIConfig {
     public int handPokeDurationMs = 150;
 
     // dropShadow
-    @MasterTickBox(value = {"dropShadowSoftness", "dropShadowAlpha", "dropShadowScaleMultiplier", "dropShadowHorizontalOffset", "dropShadowVerticalOffset", "dropShadowDepthOffset"})
+    @MasterTickBox(value = {"dropShadowAlpha", "dropShadowHorizontalOffset", "dropShadowVerticalOffset", "dropShadowDepthOffset"})
     @SerialEntry
     @AutoGen(category = "appearance", group = "dropShadow")
     public boolean dropShadowEnabled = true;
 
     @SerialEntry
     @AutoGen(category = "appearance", group = "dropShadow")
-    @DoubleSlider(min = 0.0, max = 0.05, step = 0.001)
-    public double dropShadowSoftness = 0.0;
-
-    @SerialEntry
-    @AutoGen(category = "appearance", group = "dropShadow")
     @IntSlider(min = 0, max = 255, step = 1)
     public int dropShadowAlpha = 120;
-
-    @SerialEntry
-    @AutoGen(category = "appearance", group = "dropShadow")
-    @DoubleSlider(min = 0.8, max = 1.2, step = 0.01)
-    public double dropShadowScaleMultiplier = 1.0;
 
     @SerialEntry
     @AutoGen(category = "appearance", group = "dropShadow")
