@@ -3,6 +3,9 @@ package org.tastytrash.spatialGUI.config;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import dev.isxander.yacl3.api.OptionDescription;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import org.tastytrash.spatialGUI.SpatialGUI;
 
 import java.io.IOException;
@@ -49,6 +52,28 @@ public final class PresetManager {
 
     public static List<String> names() {
         return presets.ids();
+    }
+
+    public static Map<Field, Object> settings(String id) {
+        ConfigProfiles.Profile profile = presets.get(id);
+        return profile == null ? Map.of() : profile.settings();
+    }
+
+    public static OptionDescription presetDescription(String id) {
+        OptionDescription.Builder description = OptionDescription.createBuilder()
+                .text(Component.translatable("yacl3.spatial-gui.config.preset.description"));
+        Map<Field, Object> settings = settings(id);
+
+        if (settings.isEmpty()) return description.build();
+
+        description.text(Component.literal(""));
+        description.text(Component.translatable("yacl3.spatial-gui.config.preset.changes").withStyle(ChatFormatting.ITALIC));
+        settings.forEach((field, value) -> description.text(
+                Component.literal("- ")
+                        .append(Component.translatableWithFallback("yacl3.config.spatial-gui:config." + field.getName(), field.getName()))
+                        .append(": " + value)
+                        .withStyle(ChatFormatting.ITALIC)));
+        return description.build();
     }
 
     public static void reload() {
@@ -128,7 +153,7 @@ public final class PresetManager {
             {
               presets: {
                 default: {},
-                fast: {
+                instant: {
                   enableCloseAnimation: false,
                   enableFadeAnimation: false,
                   enableScaleAnimation: false,

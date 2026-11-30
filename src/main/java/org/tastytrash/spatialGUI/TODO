@@ -12,37 +12,23 @@ Compat:
 
 -------- MID PRIORITY ---------------
 
-Shaders in 26.4, shaders in older versions?
+Shaders in 26.4
 
 Body half submerged doesn't render water tint with player over screen
 
 -------- LOW PRIORITY ---------------
 
-In-game warning to recommend turning on override GUI scale while a
-  recipe viewer is installed, and your GUI scale is 2 or less ?
 
 __________ SUGGESTIONS/FEATURES _________________
 ================================================
 
 Tri-Fold option (#185)
 
-Better config, too cluttered/confusing
- - Hide disabled options?
-
 Refresh rate?
 
 Compat with zoom mods
 
 Images in yacl?
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Screen Manager
- - Drag to move?
- - Add keybind?
- - Manually add screen classes?
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 /////////////////////////////////////
 Visual editor

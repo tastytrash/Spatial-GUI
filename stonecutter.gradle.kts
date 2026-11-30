@@ -19,6 +19,7 @@ stonecutter parameters {
 
         string(current.parsed < "26.1.2") {
             replace("g.outline", "g.renderOutline")
+            replace("graphics.outline", "graphics.renderOutline")
             replace("g.horizontalLine", "g.hLine")
             replace("g.verticalLine", "g.vLine")
         }

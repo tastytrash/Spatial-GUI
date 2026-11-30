@@ -233,9 +233,6 @@ public abstract class CameraMixin {
                         double yOffset = deltaY * sens * (client.options.invertMouseY().get() ? -1 : 1);
 
                         freeLookYaw += (float) xOffset;
-                        if (ConfigManager.config().lockFirstPersonYaw) {
-                            freeLookYaw = Mth.clamp(freeLookYaw, -MAX_YAW_OFFSET, MAX_YAW_OFFSET);
-                        }
                         freeLookPitch = Mth.clamp(freeLookPitch + (float) yOffset, -maxPitch - entityXRot, maxPitch - entityXRot);
                     }
 

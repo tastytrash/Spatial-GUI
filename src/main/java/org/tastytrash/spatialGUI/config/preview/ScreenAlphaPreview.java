@@ -1,0 +1,56 @@
+package org.tastytrash.spatialGUI.config.preview;
+
+import dev.isxander.yacl3.config.v2.api.ConfigField;
+import dev.isxander.yacl3.config.v2.api.autogen.CustomImage;
+import dev.isxander.yacl3.config.v2.api.autogen.OptionAccess;
+import dev.isxander.yacl3.gui.image.ImageRenderer;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.util.Mth;
+import org.tastytrash.spatialGUI.util.UiColors;
+
+import java.util.concurrent.CompletableFuture;
+
+public final class ScreenAlphaPreview implements ImageRenderer {
+    private final OptionAccess access;
+
+    private ScreenAlphaPreview(OptionAccess access) {
+        this.access = access;
+    }
+
+    public static final class Factory implements CustomImage.CustomImageFactory<Object> {
+        @Override
+        public CompletableFuture<ImageRenderer> createImage(Object value, ConfigField<Object> field, OptionAccess access) {
+            return CompletableFuture.completedFuture(new ScreenAlphaPreview(access));
+        }
+    }
+
+    @Override
+    public int render(GuiGraphicsExtractor graphics, int x, int y, int renderWidth, float tickDelta) {
+        int height = renderWidth / 2;
+
+        int alpha = Mth.clamp((int) pending("screenAlpha"), 0, 255);
+        int halfWidth = Math.round(renderWidth * 0.3f);
+        int halfHeight = Math.round(height * 0.35f);
+        int centerX = x + renderWidth / 2;
+        int centerY = y + height / 2;
+        int left = centerX - halfWidth;
+        int top = centerY - halfHeight;
+        int right = centerX + halfWidth;
+        int bottom = centerY + halfHeight;
+
+        int borderColor = (alpha << 24) | (UiColors.SKY_BLUE & 0xFFFFFF);
+        graphics.fill(left, top, right, bottom, (alpha << 24) | (UiColors.DARK_GRAY & 0xFFFFFF));
+        graphics.outline(left, top, right - left, bottom - top, borderColor);
+        graphics.outline(left + 1, top + 1, right - left - 2, bottom - top - 2, borderColor);
+
+        return height;
+    }
+
+    private Object pending(String field) {
+        return access.getOption(field).pendingValue();
+    }
+
+    @Override
+    public void close() {
+    }
+}
