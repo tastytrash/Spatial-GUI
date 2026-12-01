@@ -4,7 +4,9 @@ import dev.isxander.yacl3.config.v2.api.ConfigField;
 import dev.isxander.yacl3.config.v2.api.autogen.CustomImage;
 import dev.isxander.yacl3.config.v2.api.autogen.OptionAccess;
 import dev.isxander.yacl3.gui.image.ImageRenderer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import org.tastytrash.spatialGUI.config.SpatialGUIConfig.EasingType;
 import org.tastytrash.spatialGUI.util.AnimationUtil;
@@ -41,10 +43,12 @@ public final class AnimationPreview implements ImageRenderer {
         float scale = scaleOn ? Mth.lerp(AnimationUtil.applyEasing(easing, Math.min(1f, elapsed / (float) scaleMs)), startScale, 1f) : 1f;
         float alpha = fadeOn ? Math.min(1f, elapsed / (float) fadeMs) : 1f;
 
+        graphics.centeredText(Minecraft.getInstance().font, Component.translatable("yacl3.spatial-gui.config.preview.title"), x + renderWidth / 2, y, UiColors.WHITE);
+
         int halfWidth = Math.round(renderWidth * 0.3f * scale);
         int halfHeight = Math.round(height * 0.35f * scale);
         int centerX = x + renderWidth / 2;
-        int centerY = y + height / 2;
+        int centerY = y + height / 2 + 5;
         int left = centerX - halfWidth;
         int top = centerY - halfHeight;
         int right = centerX + halfWidth;

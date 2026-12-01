@@ -9,11 +9,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.tastytrash.spatialGUI.render.SpatialGUIRenderer;
+import org.tastytrash.spatialGUI.util.DrawUtil;
 
 @Mixin(GuiGraphicsExtractor.class)
 public class GuiGraphicsCursorMixin {
     @Inject(method = "requestCursor", at = @At("HEAD"))
     private void spatialGUI$relayCursor(CursorType cursorType, CallbackInfo ci) {
+        DrawUtil.recordCursor(cursorType);
         GuiGraphicsExtractor target = SpatialGUIRenderer.cursorTarget;
         if (target != null && target != (Object) this) {
             target.requestCursor(cursorType);

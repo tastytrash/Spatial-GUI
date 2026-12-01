@@ -2,6 +2,7 @@ package org.tastytrash.spatialGUI.editor;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
@@ -94,6 +95,7 @@ final class EditorDropdown {
         if (editing >= 0) {
             if (input.isMouseOver(cursorX, cursorY)) return true;
             if (EditorProfiles.canDelete(editing) && deleteButton.isMouseOver(cursorX, cursorY)) {
+                DrawUtil.playClick();
                 if (confirmingDelete) {
                     EditorProfiles.delete(editing);
                     stopEditing();
@@ -108,6 +110,7 @@ final class EditorDropdown {
 
         boolean left = mouseButton == InputConstants.MOUSE_BUTTON_LEFT;
         if (left && header.isMouseOver(cursorX, cursorY)) {
+            DrawUtil.playClick();
             open = !open;
             return true;
         }
@@ -116,15 +119,18 @@ final class EditorDropdown {
         int row = rowAt(cursorX, cursorY);
         if (row >= 0 && row < EditorProfiles.count()) {
             if (left) {
+                DrawUtil.playClick();
                 EditorProfiles.select(row);
                 open = false;
             } else if (mouseButton == InputConstants.MOUSE_BUTTON_RIGHT) {
+                DrawUtil.playClick();
                 startEditing(row);
             }
             return true;
         }
         if (row == EditorProfiles.count() && EditorProfiles.canAdd()) {
             if (left) {
+                DrawUtil.playClick();
                 int index = EditorProfiles.add();
                 if (index >= 0) startEditing(index);
             }

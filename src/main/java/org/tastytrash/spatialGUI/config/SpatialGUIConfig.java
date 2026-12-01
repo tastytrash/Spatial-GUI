@@ -30,6 +30,7 @@ import org.tastytrash.spatialGUI.editor.EditorMode;
 /*import org.tastytrash.spatialGUI.editor.EditorMode;
 *///?}
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class SpatialGUIConfig {
@@ -904,6 +905,20 @@ public class SpatialGUIConfig {
                 .build();
     }
 
+    private static final List<String> CATEGORY_ORDER = List.of("general", "screens", "appearance", "thirdPerson", "firstPerson", "animations", "fov");
+
+    private static boolean isCategory(ConfigCategory category, String id) {
+        return category.name().getContents() instanceof TranslatableContents contents
+                && contents.getKey().endsWith(".category." + id);
+    }
+
+    private static int categoryIndex(ConfigCategory category) {
+        for (int i = 0; i < CATEGORY_ORDER.size(); i++) {
+            if (isCategory(category, CATEGORY_ORDER.get(i))) return i;
+        }
+        return CATEGORY_ORDER.size();
+    }
+
     public static Screen createScreen(Screen parent) {
         YetAnotherConfigLib generated = HANDLER.generateGui();
 
@@ -947,34 +962,30 @@ public class SpatialGUIConfig {
                 .build();
 
         List<ConfigCategory> categories = new ArrayList<>(generated.categories());
+        categories.sort(Comparator.comparingInt(SpatialGUIConfig::categoryIndex));
 
-        ConfigCategory.Builder builder = copyCategory(categories.get(0), null);
-        builder.option(openEditor);
-        builder.option(presetOption);
-
-        if (RecipeViewerCompat.isRecipeViewerLoaded()) {
-            builder.option(Option.<Double>createBuilder()
-                    .name(Component.translatable("yacl3.config.spatial-gui:config.recipeViewerScaleMultiplier"))
-                    .description(OptionDescription.of(Component.translatable("yacl3.config.spatial-gui:config.recipeViewerScaleMultiplier.desc")))
-                    .binding(0.65, () -> HANDLER.instance().recipeViewerScaleMultiplier, v -> HANDLER.instance().recipeViewerScaleMultiplier = v)
-                    .controller(o -> DoubleSliderControllerBuilder.create(o).range(0.1, 1.0).step(0.05))
-                    .build());
-        }
-
-        categories.set(0, builder.build());
-        if (categories.size() > 1) {
-            categories.set(1, copyCategory(categories.get(1), openScreenManager).build());
-        }
-        for (int i = 2; i < categories.size(); i++) {
-            categories.set(i, copyCategory(categories.get(i), null).build());
-        }
-
-        String firstPersonName = Component.translatable("yacl3.config.spatial-gui:config.category.firstPerson").getString();
-        String thirdPersonName = Component.translatable("yacl3.config.spatial-gui:config.category.thirdPerson").getString();
         for (int i = 0; i < categories.size(); i++) {
-            String name = categories.get(i).name().getString();
-            if (name.equals(firstPersonName) || name.equals(thirdPersonName)) {
-                categories.set(i, copyCategory(categories.get(i), createOpenEditorButton()).build());
+            ConfigCategory category = categories.get(i);
+            if (isCategory(category, "general")) {
+                ConfigCategory.Builder general = copyCategory(category, null);
+                general.option(openEditor);
+                general.option(presetOption);
+
+                if (RecipeViewerCompat.isRecipeViewerLoaded()) {
+                    general.option(Option.<Double>createBuilder()
+                            .name(Component.translatable("yacl3.config.spatial-gui:config.recipeViewerScaleMultiplier"))
+                            .description(OptionDescription.of(Component.translatable("yacl3.config.spatial-gui:config.recipeViewerScaleMultiplier.desc")))
+                            .binding(0.65, () -> HANDLER.instance().recipeViewerScaleMultiplier, v -> HANDLER.instance().recipeViewerScaleMultiplier = v)
+                            .controller(o -> DoubleSliderControllerBuilder.create(o).range(0.1, 1.0).step(0.05))
+                            .build());
+                }
+                categories.set(i, general.build());
+            } else if (isCategory(category, "screens")) {
+                categories.set(i, copyCategory(category, openScreenManager).build());
+            } else if (isCategory(category, "firstPerson") || isCategory(category, "thirdPerson")) {
+                categories.set(i, copyCategory(category, createOpenEditorButton()).build());
+            } else {
+                categories.set(i, copyCategory(category, null).build());
             }
         }
 

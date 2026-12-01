@@ -51,8 +51,13 @@ final class ScreenManagerHelp {
     }
 
     static void click(double x, double y) {
-        if (closeButton.isMouseOver(x, y)) open = false;
-        else if (switchButton.isMouseOver(x, y)) page = page.next();
+        if (closeButton.isMouseOver(x, y)) {
+            DrawUtil.playClick();
+            open = false;
+        } else if (switchButton.isMouseOver(x, y)) {
+            DrawUtil.playClick();
+            page = page.next();
+        }
     }
 
     static boolean keyPressed(int key) {

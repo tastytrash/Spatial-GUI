@@ -282,26 +282,32 @@ public class ScreenManagerScreen extends Screen {
                 searchBox.setFocused(false);
             }
             if (closeButton.isMouseOver(x, y)) {
+                DrawUtil.playClick();
                 onClose();
                 return true;
             }
             if (advancedModeButton.isMouseOver(x, y)) {
+                DrawUtil.playClick();
                 data.toggleAdvancedMode();
                 return true;
             }
             if (sortButton.isMouseOver(x, y)) {
+                DrawUtil.playClick();
                 data.toggleSortById();
                 return true;
             }
             if (helpButton.isMouseOver(x, y)) {
+                DrawUtil.playClick();
                 ScreenManagerHelp.open();
                 return true;
             }
             if (moveLeftButton.isMouseOver(x, y)) {
+                if (data.canMove(-1)) DrawUtil.playClick();
                 move(-1);
                 return true;
             }
             if (moveRightButton.isMouseOver(x, y)) {
+                if (data.canMove(1)) DrawUtil.playClick();
                 move(1);
                 return true;
             }

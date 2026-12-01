@@ -2,7 +2,7 @@ package org.tastytrash.spatialGUI.editor;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.AbstractWidget;import net.minecraft.client.gui.components.Button;
 import net.minecraft.util.Mth;
 //? if >1.21.1 {
 import net.minecraft.client.input.CharacterEvent;
@@ -107,6 +107,7 @@ public class EditorScreen extends Screen {
             if (!EditorMode.SLIDERS[i].visible().getAsBoolean()) continue;
             if (sliderWidgets[i].isMouseOver(cursorX, cursorY)) {
                 sliderWidgets[i].press(cursorX);
+                DrawUtil.playClick();
                 return true;
             }
         }
@@ -114,6 +115,7 @@ public class EditorScreen extends Screen {
             if (!EditorMode.BUTTONS[i].visible().getAsBoolean()) continue;
             if (widgets[i].isMouseOver(cursorX, cursorY)) {
                 EditorMode.BUTTONS[i].action().run();
+                DrawUtil.playClick();
                 return true;
             }
         }
@@ -187,6 +189,8 @@ public class EditorScreen extends Screen {
              *///?}
             return;
         }
+
+        DrawUtil.replayCursor(g);
 
         int gridSize = 18;
 
@@ -336,6 +340,7 @@ public class EditorScreen extends Screen {
         if (EditorMode.previewing()) return;
 
         float scale = GuiScaleUtil.overlayScaleRatio(client.getWindow());
+        DrawUtil.beginCursorCapture();
         DrawUtil.pushScale(g, scale);
 
         int y = DrawUtil.SCREEN_MARGIN;
@@ -349,8 +354,10 @@ public class EditorScreen extends Screen {
          *///?}
 
         drawButtons(g, client);
+        if (EditorGizmo.hovering()) DrawUtil.requestPointer(g);
 
         DrawUtil.popScale(g);
+        DrawUtil.endCursorCapture();
     }
 
     //? if >1.21.1 {

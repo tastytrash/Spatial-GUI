@@ -22,6 +22,7 @@ stonecutter parameters {
             replace("graphics.outline", "graphics.renderOutline")
             replace("g.horizontalLine", "g.hLine")
             replace("g.verticalLine", "g.vLine")
+            replace("graphics.centeredText", "graphics.drawCenteredString")
         }
 
         string(current.parsed < "1.21.1") {

@@ -45,8 +45,8 @@ public class AbstractRecipeBookScreenMixin {
         if (renderer != null && renderer.getHookedScreen() == (Object) this) {
             renderer.getWorldScreenRenderer().setRecipeBookOpen(this.recipeBookComponent.isVisible());
         }
-        if (!this.recipeBookComponent.isVisible()) {
-            AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>)(Object) this;
+        AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>)(Object) this;
+        if (!this.recipeBookComponent.isVisible() && screen.getFocused() == (Object) this.recipeBookComponent) {
             screen.clearFocus();
             var focused = screen.getFocused();
             if (focused != null) {
@@ -97,8 +97,8 @@ public class AbstractRecipeBookScreenMixin {
         if (renderer != null && renderer.getHookedScreen() == (Object) this) {
             renderer.getWorldScreenRenderer().setRecipeBookOpen(this.recipeBookComponent.isVisible());
         }
-        if (!this.recipeBookComponent.isVisible()) {
-            AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>)(Object) this;
+        AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>)(Object) this;
+        if (!this.recipeBookComponent.isVisible() && screen.getFocused() == (Object) this.recipeBookComponent) {
             screen.clearFocus();
             var focused = screen.getFocused();
             if (focused != null) {
@@ -150,8 +150,8 @@ public class AbstractRecipeBookScreenMixin {
             RecipeUpdateListener listener = (RecipeUpdateListener) (Object) this;
             boolean visible = listener.getRecipeBookComponent().isVisible();
             renderer.getWorldScreenRenderer().setRecipeBookOpen(visible);
-            if (!visible) {
-                AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>)(Object) this;
+            AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>)(Object) this;
+            if (!visible && screen.getFocused() == (Object) listener.getRecipeBookComponent()) {
                 //? if >1.20.1 {
                 screen.clearFocus();
                 //?} else {

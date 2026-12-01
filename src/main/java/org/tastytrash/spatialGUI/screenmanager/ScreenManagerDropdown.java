@@ -76,6 +76,7 @@ final class ScreenManagerDropdown {
 
         boolean left = mouseButton == InputConstants.MOUSE_BUTTON_LEFT;
         if (left && header.isMouseOver(cursorX, cursorY)) {
+            DrawUtil.playClick();
             open = !open;
             return true;
         }
@@ -87,6 +88,7 @@ final class ScreenManagerDropdown {
         int row = rowAt(cursorX, cursorY, topY, headerY);
         if (row >= 0 && row < count) {
             if (left) {
+                DrawUtil.playClick();
                 apply(selectedId, row);
                 open = false;
             }

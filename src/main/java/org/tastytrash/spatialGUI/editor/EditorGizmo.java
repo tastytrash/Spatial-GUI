@@ -103,6 +103,10 @@ public final class EditorGizmo {
         return dragging;
     }
 
+    public static boolean hovering() {
+        return handle >= 0;
+    }
+
     private static void endDrag() {
         if (dragging) EditorHistory.checkpoint();
         dragging = false;

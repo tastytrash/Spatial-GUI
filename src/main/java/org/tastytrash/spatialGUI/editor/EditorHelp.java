@@ -83,6 +83,7 @@ final class EditorHelp {
 
     static boolean clickHelpButton(double cursorX, double cursorY, int mouseButton) {
         if (open || mouseButton != InputConstants.MOUSE_BUTTON_LEFT || !helpButton.isMouseOver(cursorX, cursorY)) return false;
+        DrawUtil.playClick();
         EditorDropdown.close();
         page = Page.INSTRUCTIONS;
         open = true;
@@ -90,8 +91,13 @@ final class EditorHelp {
     }
 
     static void click(double cursorX, double cursorY) {
-        if (closeButton.isMouseOver(cursorX, cursorY)) dismiss();
-        else if (!profileExitPrompt && switchButton.isMouseOver(cursorX, cursorY)) page = page.next();
+        if (closeButton.isMouseOver(cursorX, cursorY)) {
+            DrawUtil.playClick();
+            dismiss();
+        } else if (!profileExitPrompt && switchButton.isMouseOver(cursorX, cursorY)) {
+            DrawUtil.playClick();
+            page = page.next();
+        }
     }
 
     static boolean keyPressed(int key) {

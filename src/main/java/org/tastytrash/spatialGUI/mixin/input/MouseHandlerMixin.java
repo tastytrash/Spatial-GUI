@@ -21,8 +21,10 @@ import org.tastytrash.spatialGUI.compat.ControlifyCompat;
 import org.tastytrash.spatialGUI.compat.InvMoveCompat;
 import org.tastytrash.spatialGUI.config.ConfigManager;
 import org.tastytrash.spatialGUI.editor.EditorMode;
+import org.tastytrash.spatialGUI.editor.EditorScreen;
 import org.tastytrash.spatialGUI.mixin.accessor.MouseHandlerAccessor;
 import org.tastytrash.spatialGUI.render.SpatialGUIRenderer;
+import org.tastytrash.spatialGUI.util.DrawUtil;
 import org.tastytrash.spatialGUI.util.MouseHandlerUtil;
 
 //? if >=1.21.11 {
@@ -58,11 +60,17 @@ public class MouseHandlerMixin {
     //? if >1.21.1 {
     @ModifyReturnValue(method = "getScaledXPos(Lcom/mojang/blaze3d/platform/Window;)D", at = @At("RETURN"))
     private double spatialGUI$overrideScaledX(double original) {
+        //? if >=26.4 {
+        /*if (Minecraft.getInstance().gui.screen() instanceof EditorScreen) return DrawUtil.cursorX();
+         *///?}
         return shouldApplyMouseOverride() ? MouseHandlerUtil.getLastPos(true, original) : original;
     }
 
     @ModifyReturnValue(method = "getScaledYPos(Lcom/mojang/blaze3d/platform/Window;)D", at = @At("RETURN"))
     private double spatialGUI$overrideScaledY(double original) {
+        //? if >=26.4 {
+        /*if (Minecraft.getInstance().gui.screen() instanceof EditorScreen) return DrawUtil.cursorY();
+         *///?}
         return shouldApplyMouseOverride() ? MouseHandlerUtil.getLastPos(false, original) : original;
     }
     //?} else {

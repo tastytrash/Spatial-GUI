@@ -4,13 +4,24 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+
+//? if >=1.21.11 {
+import com.mojang.blaze3d.platform.cursor.CursorType;
+import com.mojang.blaze3d.platform.cursor.CursorTypes;
+//?}
 
 public final class DrawUtil {
     private DrawUtil() {}
 
     public static final int BUTTON_HEIGHT = 20;
     public static final int SCREEN_MARGIN = 6;
+
+    private static boolean capturingCursor;
+    private static Object capturedCursor;
+    private static Object replayCursor;
 
     public static Button button(int width) {
         return Button.builder(Component.empty(), b -> {}).bounds(0, 0, width, BUTTON_HEIGHT).build();
@@ -52,6 +63,40 @@ public final class DrawUtil {
         //? if <=1.21.1 {
         /*((GuiGraphicsExtractor) g).flush();
          *///?}
+    }
+
+    public static void beginCursorCapture() {
+        capturingCursor = true;
+        capturedCursor = null;
+    }
+
+    public static void endCursorCapture() {
+        capturingCursor = false;
+        replayCursor = capturedCursor;
+    }
+
+    public static void recordCursor(Object cursor) {
+        if (capturingCursor) capturedCursor = cursor;
+    }
+
+    public static void replayCursor(Object g) {
+        //? if >=1.21.11 {
+        if (replayCursor != null) ((GuiGraphicsExtractor) g).requestCursor((CursorType) replayCursor);
+        //?}
+    }
+
+    public static void playClick() {
+        //? if >=1.21.11 {
+        AbstractWidget.playButtonClickSound(Minecraft.getInstance().getSoundManager());
+        //?} else {
+        /*Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        *///?}
+    }
+
+    public static void requestPointer(Object g) {
+        //? if >=1.21.11 {
+        ((GuiGraphicsExtractor) g).requestCursor(CursorTypes.POINTING_HAND);
+        //?}
     }
 
     public static void pushScale(Object g, float scale) {
