@@ -80,7 +80,7 @@ public class MouseHandlerUtil {
         double[] delta = {x - lastPhysicalX, y - lastPhysicalY};
         lastPhysicalX = x;
         lastPhysicalY = y;
-        if (!mouseGrabbed) {
+        if (!mouseGrabbed || ControlifyCompat.inVirtualMove) {
             physicalX = x;
             physicalY = y;
         }

@@ -23,6 +23,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import org.tastytrash.spatialGUI.client.SpatialGUIClient;
+import org.tastytrash.spatialGUI.compat.ControlifyCompat;
 import org.tastytrash.spatialGUI.config.ConfigManager;
 import org.tastytrash.spatialGUI.config.SpatialGUIConfig;
 import org.tastytrash.spatialGUI.util.DrawUtil;
@@ -354,9 +355,15 @@ public class EditorScreen extends Screen {
          *///?}
 
         drawButtons(g, client);
+        //? if >=26.1.2 {
+        ControlifyCompat.drawEditorCursor(g);
+        //?}
         if (EditorGizmo.hovering()) DrawUtil.requestPointer(g);
 
         DrawUtil.popScale(g);
+        //? if <26.1.2 {
+        /*ControlifyCompat.drawEditorCursor(g);
+        *///?}
         DrawUtil.endCursorCapture();
     }
 

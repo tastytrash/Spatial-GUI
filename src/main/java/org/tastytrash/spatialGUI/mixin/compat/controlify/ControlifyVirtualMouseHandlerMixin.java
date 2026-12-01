@@ -1,5 +1,5 @@
 //? if controlify {
-package org.tastytrash.spatialGUI.mixin.compat;
+package org.tastytrash.spatialGUI.mixin.compat.controlify;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.tastytrash.spatialGUI.api.SpatialGUIAPI;
 import org.tastytrash.spatialGUI.client.SpatialGUIClient;
 import org.tastytrash.spatialGUI.compat.ControlifyCompat;
+import org.tastytrash.spatialGUI.editor.EditorScreen;
 import org.tastytrash.spatialGUI.render.SpatialGUIRenderer;
 import org.tastytrash.spatialGUI.util.MouseHandlerUtil;
 
@@ -21,7 +22,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 
 @Pseudo
 @Mixin(targets = "dev.isxander.controlify.virtualmouse.VirtualMouseHandler", remap = false)
-public class ControlifyMixin {
+public class ControlifyVirtualMouseHandlerMixin {
     @Unique
     private static boolean spatialGUI$active() {
         return SpatialGUIClient.isEnabled() && SpatialGUIClient.shouldHookScreen(SpatialGUIAPI.getCurrentScreen());
@@ -29,23 +30,25 @@ public class ControlifyMixin {
 
     @ModifyVariable(method = "renderVirtualMouse", at = @At("STORE"), ordinal = 0, require = 0, remap = false)
     private double spatialGUI$cursorX(double original) {
-        return spatialGUI$active() ? MouseHandlerUtil.getLastPos(true, original) : original;
+        return spatialGUI$active() && !ControlifyCompat.drawingEditorCursor ? MouseHandlerUtil.getLastPos(true, original) : original;
     }
 
     @ModifyVariable(method = "renderVirtualMouse", at = @At("STORE"), ordinal = 1, require = 0, remap = false)
     private double spatialGUI$cursorY(double original) {
-        return spatialGUI$active() ? MouseHandlerUtil.getLastPos(false, original) : original;
+        return spatialGUI$active() && !ControlifyCompat.drawingEditorCursor ? MouseHandlerUtil.getLastPos(false, original) : original;
     }
 
     @Inject(method = "renderVirtualMouse", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
     private void spatialGUI$hideInCrosshair(CallbackInfo ci) {
-        if (SpatialGUIRenderer.isCrosshairModeActive()) ci.cancel();
+        boolean hide = SpatialGUIRenderer.isCrosshairModeActive()
+                || SpatialGUIAPI.getCurrentScreen() instanceof EditorScreen;
+        if (hide && !ControlifyCompat.drawingEditorCursor) ci.cancel();
     }
 
     //? if neoforge {
     /*@Inject(method = "renderVirtualMouse", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
     private void spatialGUI$onlyDrawInIsolated(CallbackInfo ci) {
-        if (spatialGUI$active() && !SpatialGUIRenderer.isExtractingScreen) ci.cancel();
+        if (spatialGUI$active() && !SpatialGUIRenderer.isExtractingScreen && !ControlifyCompat.drawingEditorCursor) ci.cancel();
     }
     *///?}
 
@@ -63,7 +66,7 @@ public class ControlifyMixin {
     private void spatialGUI$stopScrollInCrosshair(CallbackInfo ci) {
         if (SpatialGUIRenderer.isCrosshairModeActive()) ci.cancel();
     }
-
+    
     //? if <=1.21.1 {
     /*@Inject(method = "renderVirtualMouse", at = @At("HEAD"), require = 0, remap = false)
     private void spatialGUI$keepAlphaStart(CallbackInfo ci) {

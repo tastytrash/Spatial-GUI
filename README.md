@@ -98,7 +98,7 @@ Spatial GUI has special compatibility with [Punchy!](https://modrinth.com/mod/pu
 *   Feel free to suggest features on the [GitHub](https://github.com/tastytrash/Spatial-GUI) or to me on Discord (`@tastytrash`).
 *   Spatial GUI is welcome in modpacks, no additional permission required. Be aware that compatibility with some mods may vary.
 *   I have plans for a multiplayer addon... don't expect it soon
-    *   Update: development is going well! I'm not sharing details yet, but I'm curious what features you'd want/expect from it. Share them on [GitHub Discussions](https://github.com/tastytrash/Spatial-GUI/discussions) or message me on Discord: `@tastytrash`
+    *   Update: development is going well! I'm not sharing details yet, but I'm curious what features you'd want/expect from it. Share them on [GitHub Discussions](https://github.com/tastytrash/Spatial-GUI/discussions) or message me on Discord
 
 ## Help Translate Spatial GUI!
 

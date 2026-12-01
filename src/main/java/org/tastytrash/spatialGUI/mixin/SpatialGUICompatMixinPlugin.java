@@ -27,8 +27,11 @@ public class SpatialGUICompatMixinPlugin implements IMixinConfigPlugin {
     }
 
     private static final Map<String, String> OPTIONAL_MIXINS = Map.ofEntries(
-            Map.entry("compat.ControlifyMixin", "controlify"),
-            Map.entry("compat.ControlifyNeoForgeMixin", "controlify"),
+            Map.entry("compat.controlify.ControlifyVirtualMouseHandlerMixin", "controlify"),
+            Map.entry("compat.controlify.ControlifyVirtualMouseStateMixin", "controlify"),
+            Map.entry("compat.controlify.ControlifyCursorRenderMixin", "controlify"),
+            Map.entry("compat.controlify.ControlifyGuideMixin", "controlify"),
+            Map.entry("compat.controlify.ControlifyNeoForgeMixin", "controlify"),
             Map.entry("compat.OwoBlurMixin", "owo"),
             Map.entry("compat.PolytoneMixin", "polytone"),
             Map.entry("compat.SophisticatedCoreMixin", "sophisticatedcore"),

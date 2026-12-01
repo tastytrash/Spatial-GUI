@@ -74,8 +74,9 @@ public abstract class HudMixin {
             //?} else if >1.21.1 {
             /*"renderHotbarAndDecorations", "renderEffects", "renderBossOverlay"
              *///?} else if >1.20.1 {
-            /*"renderItemHotbar", "renderPlayerHealth", "renderVehicleHealth",
-            "renderExperienceBar", "renderExperienceLevel", "renderJumpMeter", "renderSelectedItemName"
+            /*"renderItemHotbar", "renderPlayerHealth", "renderHealthLevel", "renderVehicleHealth",
+            "renderExperienceBar", "renderExperienceLevel", "renderJumpMeter", "renderSelectedItemName",
+            "renderFoodLevel", "renderArmorLevel", "renderAirLevel", "renderEffects"
             *///?} else {
             /*"renderHotbar", "renderPlayerHealth", "renderVehicleHealth",
             "renderExperienceBar", "renderJumpMeter", "renderSelectedItemName"

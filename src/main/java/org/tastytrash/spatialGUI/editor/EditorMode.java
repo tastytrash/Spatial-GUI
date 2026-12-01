@@ -12,6 +12,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import org.tastytrash.spatialGUI.client.SpatialGUIClient;
+import org.tastytrash.spatialGUI.compat.ControlifyCompat;
 import org.tastytrash.spatialGUI.config.SpatialGUIConfig.ViewMode;
 import org.tastytrash.spatialGUI.config.ConfigManager;
 import org.tastytrash.spatialGUI.render.SpatialGUIRenderer;
@@ -207,7 +208,7 @@ public class EditorMode {
     }
 
     public static boolean cursorFree() {
-        return mouseFree || !SpatialGUIRenderer.isCrosshairModeActive();
+        return mouseFree || !SpatialGUIRenderer.isCrosshairModeActive() || ControlifyCompat.isVirtualMouseActive();
     }
 
     public static void resetMouseFree() {

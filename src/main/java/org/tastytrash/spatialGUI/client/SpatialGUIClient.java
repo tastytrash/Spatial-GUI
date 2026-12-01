@@ -181,7 +181,7 @@ public class SpatialGUIClient {
                 || id.contains("ScreenManagerScreen"))
             return false;
 
-        if (!id.contains("$") && !ConfigManager.config().seenScreens.contains(id)) {
+        if (!id.matches(".*\\$\\d+$") && !ConfigManager.config().seenScreens.contains(id)) {
             try {
                 ConfigManager.config().seenScreens.add(id);
             } catch (UnsupportedOperationException e) {
