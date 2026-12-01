@@ -26,14 +26,13 @@ ___
 
 * Visual editor
 * Per-screen enable and disable lists for mod compatibility
-* Optional world blur behind the screen
 * Screen drop shadow
 * Configurable HUD and hotbar visibility
 * Adjustable GUI scale, render scale, screen opacity, and FOV-aware scaling
-* Screen opening animation
-* FOV override
+* Screen opening/closing animation
 * Auto-detect camera mode, switches the camera mode based on perspective
 * World shader effects
+* And more!
 
 ### First-person Mode
 ![First-person menu crafting GIF](https://cdn.modrinth.com/data/cached_images/961b53d75867806bf45fb6f7df0e5e34b242b322.gif)
@@ -81,28 +80,33 @@ Spatial GUI is a client-side mod and does not need to be installed on the server
 
 However, compatibility isn't guaranteed with every mod. Spatial GUI modifies GUI and camera rendering, which may conflict with mods that modify these as well.
 
-If you find a reproducible incompatibility with another mod, please report it on GitHub so it can be investigated. Reporting an issue helps make the mod better for everyone!
+If you find a reproducible incompatibility with another mod, please report it on [GitHub](https://github.com/tastytrash/Spatial-GUI) so it can be investigated. Reporting an issue helps make the mod better for everyone!
 
 Spatial GUI has special compatibility with [Punchy!](https://modrinth.com/mod/punchy-fpa) & [Punchy! Moves](https://modrinth.com/mod/punchymoves)!
 
 **Warning: Lunar Client is not supported.** Lunar Client modifies Minecraft's rendering in ways that are incompatible with Spatial GUI. While it's not completely incompatible and still functions in most cases, issues caused by using Lunar Client will not be addressed.
 
 ## FAQ
-| Question                                        | Answer                                                                                                                                                                                                          |
-|-------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **Does Spatial GUI work in multiplayer?**       | Yes. Other players and the server do not need to have Spatial GUI installed.                                                                                                                                    |
-| **Does Spatial GUI give a gameplay advantage?** | Spatial GUI is primarily visual and does not add or automate gameplay mechanics. Some settings can change how the camera behaves, so whether it is allowed on a particular server is up to that server's rules. |
-| **Is Spatial GUI compatible with _____?**       | Probably! However, compatibility isn't guaranteed, especially with mods that modify GUIs, cameras, or rendering. If you encounter an issue with a specific mod, feel free to report it on GitHub.               |
-| **Why is my GUI behaving strangely?**           | Another installed mod may be incompatible. Try to identify the mod involved, then check existing GitHub issues or open a new issue with steps to reproduce the problem.                                         |
-| **Why is my GUI blurry?**                       | This is usually caused by another mod or a client. Try and figure out which mod is causing this, or look in your client settings for terms like 'blur' and 'background'.                                        |
-| **Can I use Spatial GUI in a modpack?**         | Yes. Spatial GUI is welcome in modpacks and no additional permission is required. Compatibility with other mods is not guaranteed.                                                                              |
-| **Is Spatial GUI purely visual?**               | Almost entirely. Spatial GUI changes how existing screens and the camera are presented. One setting intentionally allows your rotation to persist after closing a GUI, which can turn your character's view.    |
+| Question                                        | Answer                                                                                                                                                                                                                                                                |
+|-------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Does Spatial GUI work in multiplayer?**       | Yes. Other players and the server do not need to have Spatial GUI installed.                                                                                                                                                                                          |
+| **Does Spatial GUI give a gameplay advantage?** | Spatial GUI is primarily visual and does not add or automate gameplay mechanics. Some settings change how the camera behaves, such as one that keeps your rotation after closing a GUI, so whether it is allowed on a particular server is up to that server's rules. |
+| **Is Spatial GUI compatible with _____?**       | Probably! Compatibility isn't guaranteed, especially with mods that modify GUIs, cameras, or rendering. If your GUI behaves strangely, another mod may be the cause. Try to identify it, then check existing GitHub issues or open a new one with steps to reproduce. |
+| **Why is my GUI blurry?**                       | This is usually caused by another mod or a client. Try and figure out which mod is causing this, or look in your client settings for terms like 'blur' and 'background'.                                                                                              |
 
 ## Notes
-*   Feel free to suggest features or report bugs on the GitHub.
+*   Feel free to suggest features on the [GitHub](https://github.com/tastytrash/Spatial-GUI) or to me on Discord (`@tastytrash`).
 *   Spatial GUI is welcome in modpacks, no additional permission required. Be aware that compatibility with some mods may vary.
 *   I have plans for a multiplayer addon... don't expect it soon
     *   Update: development is going well! I'm not sharing details yet, but I'm curious what features you'd want/expect from it. Share them on [GitHub Discussions](https://github.com/tastytrash/Spatial-GUI/discussions) or message me on Discord: `@tastytrash`
+
+## Help Translate Spatial GUI!
+
+The non-English lang files are now out of date, and anything missing falls back to English.
+Translations are very welcome. If you'd like to help, reach out to me on Discord (`@tastytrash`) or open a pull request on [GitHub](https://github.com/tastytrash/Spatial-GUI). Let me know if you have any questions!
+
+* Use `en_us.json` as the source, located in `src/main/resources/assets/spatial-gui/lang/`.
+* Translations must be written by a human. Please don't submit AI-translated text.
 
 ### Special thanks to:
 nullsoepic, Dizabanik: code contributions and fixes  

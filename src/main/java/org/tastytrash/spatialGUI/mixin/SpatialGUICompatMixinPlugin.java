@@ -40,7 +40,8 @@ public class SpatialGUICompatMixinPlugin implements IMixinConfigPlugin {
             Map.entry("compat.DynamicCrosshairMixin", "dynamiccrosshair"),
             Map.entry("compat.JourneyMapMixin", "journeymap"),
             Map.entry("compat.ShatterLibParticleMixin", "shatterlib"),
-            Map.entry("compat.BetterThirdPersonMixin", "betterthirdperson")
+            Map.entry("compat.BetterThirdPersonMixin", "betterthirdperson"),
+            Map.entry("compat.XaeroWorldMapMixin", "xaeroworldmap")
     );
 
     @Override
