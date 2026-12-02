@@ -248,11 +248,9 @@ public class WorldScreenRenderer {
 
     private static boolean isCurvedScreenActive(boolean isFirstPerson) {
         var config = ConfigManager.config();
-        if (isFirstPerson) {
-            return config.curvedScreenEnabled;
-        } else {
-            return config.thirdPersonCurvedScreenEnabled;
-        }
+        double arcDegrees = isFirstPerson ? config.curvedScreenArcDegrees : config.thirdPersonCurvedScreenArcDegrees;
+        boolean enabled = isFirstPerson ? config.curvedScreenEnabled : config.thirdPersonCurvedScreenEnabled;
+        return enabled && Math.abs(arcDegrees) > 0.0001;
     }
 
     private void addScreenQuadMesh(VertexConsumer buffer, Matrix4f pose, float aspect, boolean isFirstPerson) {

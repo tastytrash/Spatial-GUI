@@ -17,7 +17,8 @@ public final class EditorHistory {
             double fpDistance, double distance,
             double fpYaw, double yaw,
             double fpPitch, double pitch,
-            boolean curvedEnabled, int curvedArcDegrees) {
+            boolean curvedEnabled, int curvedArcDegrees,
+            boolean tpCurvedEnabled, int tpCurvedArcDegrees) {
 
         static Snapshot capture() {
             var c = ConfigManager.config();
@@ -29,7 +30,8 @@ public final class EditorHistory {
                     c.firstPersonScreenDistance, c.screenDistance,
                     c.firstPersonScreenYawOffset, c.screenYawOffset,
                     c.firstPersonScreenPitchOffset, c.screenPitchOffset,
-                    c.curvedScreenEnabled, c.curvedScreenArcDegrees);
+                    c.curvedScreenEnabled, c.curvedScreenArcDegrees,
+                    c.thirdPersonCurvedScreenEnabled, c.thirdPersonCurvedScreenArcDegrees);
         }
 
         void apply() {
@@ -49,6 +51,8 @@ public final class EditorHistory {
             c.screenPitchOffset = pitch;
             c.curvedScreenEnabled = curvedEnabled;
             c.curvedScreenArcDegrees = curvedArcDegrees;
+            c.thirdPersonCurvedScreenEnabled = tpCurvedEnabled;
+            c.thirdPersonCurvedScreenArcDegrees = tpCurvedArcDegrees;
         }
     }
 

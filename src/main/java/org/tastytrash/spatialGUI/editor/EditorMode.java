@@ -55,9 +55,7 @@ public class EditorMode {
                 else config.thirdPersonCurvedScreenArcDegrees = (int) Math.round(degrees);
             }, () -> {
                 var config = ConfigManager.config();
-                boolean enabled = SpatialGUIClient.getEffectiveFirstPersonMode() ? config.curvedScreenEnabled : config.thirdPersonCurvedScreenEnabled;
-                int degrees = SpatialGUIClient.getEffectiveFirstPersonMode() ? config.curvedScreenArcDegrees : config.thirdPersonCurvedScreenArcDegrees;
-                return enabled && Math.abs(degrees) >= 5;
+                return SpatialGUIClient.getEffectiveFirstPersonMode() ? config.curvedScreenEnabled : config.thirdPersonCurvedScreenEnabled;
             }),
             new EditorSlider(() -> Component.translatable("spatial-gui.editor.slider.yaw"), 0, 360, EditorMode::yaw, EditorMode::setYaw),
             new EditorSlider(() -> Component.translatable("spatial-gui.editor.slider.pitch"), -90, 90, EditorMode::pitch, EditorMode::setPitch)

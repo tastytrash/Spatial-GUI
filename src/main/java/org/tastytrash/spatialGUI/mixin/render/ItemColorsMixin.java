@@ -15,7 +15,7 @@ public class ItemColorsMixin {
     @Inject(method = "getColor", at = @At("RETURN"), cancellable = true)
     private void spatialGUI$forceOpaqueTint(ItemStack stack, int tintIndex, CallbackInfoReturnable<Integer> cir) {
         int color = cir.getReturnValueI();
-        if (SpatialGUIRenderer.isExtractingScreen && color != -1 && (color >>> 24) == 0) {
+        if (SpatialGUIRenderer.isExtractingScreen && color != -1 && (color >>> 24) == 0 && (color & 0xFFFFFF) != 0) {
             cir.setReturnValue(color | 0xFF000000);
         }
     }
