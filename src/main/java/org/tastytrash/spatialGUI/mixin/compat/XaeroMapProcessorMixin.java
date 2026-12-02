@@ -8,13 +8,13 @@ import org.tastytrash.spatialGUI.client.SpatialGUIClient;
 
 @Pseudo
 @Mixin(targets = "xaero.map.MapProcessor", remap = false)
-public class XaeroWorldMapMixin {
+public class XaeroMapProcessorMixin {
     @ModifyReturnValue(method = "actuallySkippingWorldRender", at = @At("RETURN"), remap = false, require = 0)
     private boolean spatialGUI$keepWorldRendering(boolean skipping) {
         if (!skipping) return false;
         var renderer = SpatialGUIClient.renderer();
-        boolean spatialActive = renderer != null && SpatialGUIClient.isEnabled()
+        boolean active = renderer != null && SpatialGUIClient.isEnabled()
                 && (renderer.shouldCapture() || renderer.isClosing());
-        return !spatialActive;
+        return !active;
     }
 }

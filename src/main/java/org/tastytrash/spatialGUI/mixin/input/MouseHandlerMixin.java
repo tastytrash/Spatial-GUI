@@ -45,13 +45,9 @@ public class MouseHandlerMixin {
     @Unique
     private static boolean shouldApplyMouseOverride() {
         if (!SpatialGUIClient.isEnabled()) return false;
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) return false;
-        //? if >=26.2 {
-        /*Screen screen = mc.gui.screen();
-         *///?} else {
-        Screen screen = mc.screen;
-        //?}
+        Minecraft client = Minecraft.getInstance();
+        if (client.level == null) return false;
+        Screen screen = client.screen;
         if (MouseHandlerUtil.usesRawMouse(screen)) return false;
         if (SpatialGUIClient.shouldHookScreen(screen)) return true;
         return SpatialGUIClient.shouldHookScreen(SpatialGUIAPI.getCurrentScreen());

@@ -125,11 +125,11 @@ public class ScreenExtractor {
     }
     //?}
 
-    //? if >1.21.1 && <26.1.2 {
-    /*public GuiRenderState getScreenRenderState() {
+    //? if >1.21.1 {
+    public GuiRenderState getScreenRenderState() {
         return screenRenderState;
     }
-    *///?}
+    //?}
 
     public void extractIsolatedScreen(Screen screen, float partialTick, QuadBasis quadBasis, CylinderBasis cylinderBasis, ScreenTexture screenTexture) {
         extractIsolatedScreen(screen, partialTick, quadBasis, cylinderBasis, screenTexture, null);

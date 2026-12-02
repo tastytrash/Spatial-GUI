@@ -45,7 +45,9 @@ import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.ProjectionType;
 import net.minecraft.client.gui.render.GuiRenderer;
 //?}
-//? if >1.21.1 && <26.1.2 {
+//? if >=26.1.2 {
+import net.minecraft.client.renderer.state.gui.GuiRenderState;
+//?} else if >1.21.1 {
 /*import net.minecraft.client.gui.render.state.GuiRenderState;
  *///?}
 //? if <=1.21.1 {
@@ -606,11 +608,10 @@ public class SpatialGUIRenderer {
     public GuiRenderer getScreenGuiRenderer() {
         return screenExtractor.getScreenGuiRenderer();
     }
-    //? if <26.1.2 {
-    /*public GuiRenderState getScreenRenderState() {
+
+    public GuiRenderState getScreenRenderState() {
         return screenExtractor.getScreenRenderState();
     }
-    *///?}
 
     public GpuBufferSlice getCapturedProjectionBuffer() {
         return worldScreen.getCapturedProjectionBuffer();
