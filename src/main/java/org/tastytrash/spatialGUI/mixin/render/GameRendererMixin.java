@@ -23,6 +23,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.tastytrash.spatialGUI.api.SpatialGUIAPI;
 import org.tastytrash.spatialGUI.client.SpatialGUIClient;
 import org.tastytrash.spatialGUI.render.SpatialGUIRenderer;
 
@@ -837,7 +838,7 @@ public class GameRendererMixin {
     //?}
     private void spatialGUI$drawBeforeHud(CallbackInfo ci) {
         var renderer = SpatialGUIClient.renderer();
-        if (renderer != null && SpatialGUIClient.isEnabled() && (renderer.shouldCapture() || renderer.isClosing())) {
+        if (SpatialGUIAPI.isScreenInWorld()) {
             if (renderer.shouldCapture()) org.tastytrash.spatialGUI.render.WorldEffectRenderer.apply();
             renderer.renderInWorldPost();
             renderer.getWorldScreenRenderer().renderDeferredPlayer();

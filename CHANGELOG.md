@@ -1,15 +1,17 @@
-* Massive config overhaul!
-  * Better utilized YACL by including config previews and include units on certain configs (26.1.2+)
-  * Reviewed all the config naming and description, should be more clear now
-* Added 'Presets'
-  * These are built-in config presets selectable in the config's General tab
-  * Feel free to share any preset ideas you wish were included!
-* World shader effects are now in every version
-* Added mouse feedback and button sounds to the visual editor and screen manager
-* Added better compatibility with Camera Overhaul & Handycam, potentially others as well
-* Fix Immersive UI particle issue
-* Fix compat issue with FTB Quests
-* Fix compat issue with Xaero's World Map (1.20.1 & 1.21.1)
-  * The map was broken while rendering spatially if enabled, still broken in other versions, but this is planned to be fixed
+* Fixes and compat!
+* Improved Controlify compatibility
+  * Compatibility for the new 4.0.0 release, versions 26.1.2+ require Controlify 4.0.0+
+  * Fixed a couple other issues:
+    * Redirect button guides to the 2D screen
+    * The cursor now works in the visual editor
+* Fixed an issue where the health and hunger weren't hiding in the visual editor (1.20.1 & 1.21.1)
+* Added Xaero's World Map compatibility to all versions, the map screen can be used spatially if enabled.
+* Added Xaero's Minimap waypoints compat
+  * Waypoints are hidden while a spatial screen is open, in order to not obstruct the screen
+* Fixed a mouse handling issue where mods such as Frostbyte's Improved Inventory would cause the mouse to drift
+* Added a clear button to the screen manager, it clears all unsorted entries, which re-appear once seen again
 
-Thanks again to everyone who reported issues or suggested features!
+Thanks to everyone who reported issues! 
+Even if it's just something that's a slight annoyance, I really appreciate the reports, I want this mod to be as good as possible. Please feel free to voice your opinions!
+
+--> [GitHub Issues](https://github.com/tastytrash/Spatial-GUI/issues) <--

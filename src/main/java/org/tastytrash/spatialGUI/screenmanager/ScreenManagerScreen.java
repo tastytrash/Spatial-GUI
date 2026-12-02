@@ -28,6 +28,8 @@ public class ScreenManagerScreen extends Screen {
     private static final int HEADER = 18;
     private static final int ROW_HEIGHT = 20;
     private static final int ADVANCED_WIDTH = 90;
+    private static final int CLEAR_WIDTH = 50;
+    private static final int CLEAR_HEIGHT = 16;
     private static final int CLOSE_WIDTH = 50;
     private static final int HELP_WIDTH = 20;
     private static final int MOVE_WIDTH = 30;
@@ -41,6 +43,7 @@ public class ScreenManagerScreen extends Screen {
     private final EditBox searchBox = new EditBox(Minecraft.getInstance().font, 0, 0, SEARCH_WIDTH, DrawUtil.BUTTON_HEIGHT, Component.empty());
 
     private final Button advancedModeButton = DrawUtil.button(ADVANCED_WIDTH);
+    private final Button clearButton = Button.builder(Component.empty(), b -> {}).bounds(0, 0, CLEAR_WIDTH, CLEAR_HEIGHT).build();
     private final Button closeButton = DrawUtil.button(CLOSE_WIDTH);
     private final Button helpButton = DrawUtil.button(HELP_WIDTH);
     private final Button moveLeftButton = DrawUtil.button(MOVE_WIDTH);
@@ -132,6 +135,11 @@ public class ScreenManagerScreen extends Screen {
             DrawUtil.fillRect(g, x, VERTICAL_MARGIN, x + columnWidth, VERTICAL_MARGIN + HEADER, UiColors.DARKER_GRAY);
             String header = Component.translatable("spatial-gui.screen_manager." + COLUMNS[i]).getString();
             DrawUtil.drawText(g, header + " (" + ids.size() + ")", x + 6, VERTICAL_MARGIN + 5);
+
+            if (i == ScreenManagerData.UNSORTED) {
+                int buttonY = VERTICAL_MARGIN + (HEADER - clearButton.getHeight()) / 2;
+                DrawUtil.drawButton(clearButton, Component.translatable("spatial-gui.screen_manager.clear"), x + columnWidth - CLEAR_WIDTH - 4, buttonY, !ids.isEmpty(), g, hoverX, hoverY);
+            }
 
             for (int row = 0; row < visibleRows() && row + scrollOffsets[i] < ids.size(); row++) {
                 String id = ids.get(row + scrollOffsets[i]);
@@ -299,6 +307,12 @@ public class ScreenManagerScreen extends Screen {
             if (helpButton.isMouseOver(x, y)) {
                 DrawUtil.playClick();
                 ScreenManagerHelp.open();
+                return true;
+            }
+            if (clearButton.isMouseOver(x, y)) {
+                if (!data.ids(ScreenManagerData.UNSORTED).isEmpty()) DrawUtil.playClick();
+                data.clearUnsorted();
+                clampScroll(ScreenManagerData.UNSORTED);
                 return true;
             }
             if (moveLeftButton.isMouseOver(x, y)) {

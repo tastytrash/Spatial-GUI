@@ -101,6 +101,15 @@ public class ScreenManagerData {
         selectedColumn = target;
     }
 
+    public void clearUnsorted() {
+        columns.get(UNSORTED).clear();
+        SpatialGUIConfig.get().seenScreens.clear();
+        if (selectedColumn == UNSORTED) {
+            selectedColumn = -1;
+            selectedId = null;
+        }
+    }
+
     public boolean moveSelection(int direction) {
         if (selectedId == null) return false;
         List<String> ids = columns.get(selectedColumn);

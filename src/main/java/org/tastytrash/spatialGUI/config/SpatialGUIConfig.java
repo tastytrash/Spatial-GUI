@@ -391,7 +391,7 @@ public class SpatialGUIConfig {
     public double screenScale = 3.5;
 
     @SerialEntry
-    public double recipeViewerScaleMultiplier = 0.75;
+    public double recipeViewerScaleMultiplier = 0.65;
 
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "screen")

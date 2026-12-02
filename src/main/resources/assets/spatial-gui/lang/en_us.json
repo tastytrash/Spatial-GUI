@@ -87,6 +87,7 @@
   "spatial-gui.profile_picker.bottom": "Press a number, Esc to close",
   "spatial-gui.profile_picker.top": "Select a profile for this screen",
   "spatial-gui.screen_manager.advanced_mode": "Advanced: %s",
+  "spatial-gui.screen_manager.clear": "Clear",
   "spatial-gui.screen_manager.close": "Close",
   "spatial-gui.screen_manager.disabled": "Disabled",
   "spatial-gui.screen_manager.enabled": "Enabled",

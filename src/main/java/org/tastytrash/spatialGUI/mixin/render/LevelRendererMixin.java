@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.tastytrash.spatialGUI.SpatialGUI;
+import org.tastytrash.spatialGUI.api.SpatialGUIAPI;
 import org.tastytrash.spatialGUI.client.SpatialGUIClient;
 import org.tastytrash.spatialGUI.render.SpatialGUIRenderer;
 import org.tastytrash.spatialGUI.util.CameraUtil;
@@ -44,7 +45,7 @@ public class LevelRendererMixin {
         SpatialGUIRenderer.renderingLevel = false;
 
         var renderer = SpatialGUIClient.renderer();
-        if (!SpatialGUIClient.isEnabled() || renderer == null || !(renderer.shouldCapture() || renderer.isClosing())) {
+        if (!SpatialGUIAPI.isScreenInWorld()) {
             return;
         }
 

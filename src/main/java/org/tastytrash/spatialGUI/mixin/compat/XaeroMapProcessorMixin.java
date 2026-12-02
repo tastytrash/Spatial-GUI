@@ -4,17 +4,13 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
-import org.tastytrash.spatialGUI.client.SpatialGUIClient;
+import org.tastytrash.spatialGUI.api.SpatialGUIAPI;
 
 @Pseudo
 @Mixin(targets = "xaero.map.MapProcessor", remap = false)
 public class XaeroMapProcessorMixin {
     @ModifyReturnValue(method = "actuallySkippingWorldRender", at = @At("RETURN"), remap = false, require = 0)
-    private boolean spatialGUI$keepWorldRendering(boolean skipping) {
-        if (!skipping) return false;
-        var renderer = SpatialGUIClient.renderer();
-        boolean active = renderer != null && SpatialGUIClient.isEnabled()
-                && (renderer.shouldCapture() || renderer.isClosing());
-        return !active;
+    private boolean spatialGUI$keepWorldRendering(boolean original) {
+        return original && !SpatialGUIAPI.isScreenInWorld();
     }
 }

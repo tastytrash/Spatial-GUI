@@ -59,6 +59,14 @@ public final class SpatialGUIAPI {
         return renderer() != null && renderer().getWorldScreenRenderer().isOpening();
     }
 
+    /** Checks if a screen is currently rendered in the world, including closing animations.
+     * @return {@code true} if a screen is visible in the world */
+    public static boolean isScreenInWorld() {
+        if (!SpatialGUIClient.isEnabled()) return false;
+        var renderer = renderer();
+        return renderer != null && (renderer.shouldCapture() || renderer.isClosing());
+    }
+
     /** Checks if a screen is currently closing.
      * @return {@code true} if a screen is playing its closing animation */
     public static boolean isClosingScreen() {

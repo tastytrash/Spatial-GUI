@@ -45,7 +45,8 @@ public class SpatialGUICompatMixinPlugin implements IMixinConfigPlugin {
             Map.entry("compat.ShatterLibParticleMixin", "shatterlib"),
             Map.entry("compat.BetterThirdPersonMixin", "betterthirdperson"),
             Map.entry("compat.XaeroMapProcessorMixin", "xaeroworldmap"),
-            Map.entry("compat.XaeroMapFrameMixin", "xaeroworldmap")
+            Map.entry("compat.XaeroMapFrameMixin", "xaeroworldmap"),
+            Map.entry("compat.XaeroMinimapWaypointMixin", "xaerominimap")
     );
 
     @Override
