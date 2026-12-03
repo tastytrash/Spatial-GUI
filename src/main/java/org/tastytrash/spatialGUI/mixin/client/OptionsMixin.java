@@ -1,6 +1,7 @@
 package org.tastytrash.spatialGUI.mixin.client;
 
 import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.gui.screens.Screen;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,6 +22,7 @@ public abstract class OptionsMixin {
 
     @Inject(method = "getCameraType", at = @At("HEAD"), cancellable = true)
     private void spatialGUI$forceCameraMode(CallbackInfoReturnable<CameraType> cir) {
+        if (!Minecraft.getInstance().isSameThread()) return;
         var renderer = SpatialGUIClient.renderer();
         if (renderer == null) return;
         if (renderer.shouldCapture() && SpatialGUIClient.isEnabled()) {

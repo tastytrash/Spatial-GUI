@@ -12,14 +12,14 @@ import org.tastytrash.spatialGUI.editor.EditorScreen;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class ConfigManager {
     private static ConfigProfiles profiles = ConfigProfiles.empty();
     private static SpatialGUIConfig editorConfig;
 
-    private static final Map<String, SpatialGUIConfig> cache = new HashMap<>();
+    private static final Map<String, SpatialGUIConfig> cache = new ConcurrentHashMap<>();
     private static SpatialGUIConfig lastHooked;
 
     public static Path profilesPath() {
@@ -55,20 +55,28 @@ public final class ConfigManager {
         var renderer = SpatialGUIClient.renderer();
         Screen hooked = renderer != null ? renderer.getHookedScreen() : null;
 
+        boolean clientThread = isClientThread();
         // while the animation is playing keep the last screen's config so it doesn't revert
         if (hooked != null) {
-            lastHooked = configFor(hooked);
-            return lastHooked;
+            SpatialGUIConfig resolved = configFor(hooked);
+            if (clientThread) lastHooked = resolved;
+            return resolved;
         }
-        if (renderer != null && renderer.isClosing() && lastHooked != null) {
-            return lastHooked;
+        SpatialGUIConfig last = lastHooked;
+        if (renderer != null && renderer.isClosing() && last != null) {
+            return last;
         }
-        lastHooked = null;
+        if (clientThread) lastHooked = null;
 
         Minecraft client = Minecraft.getInstance();
         if (client == null || client.gui == null) return global;
         Screen screen = client.screen;
         return screen != null ? configFor(screen) : global;
+    }
+
+    private static boolean isClientThread() {
+        Minecraft client = Minecraft.getInstance();
+        return client != null && client.isSameThread();
     }
 
     public static SpatialGUIConfig configFor(Screen screen) {
