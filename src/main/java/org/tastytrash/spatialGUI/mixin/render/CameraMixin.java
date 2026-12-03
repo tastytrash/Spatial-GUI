@@ -204,8 +204,8 @@ public abstract class CameraMixin {
         double rawMouseX = MouseHandlerUtil.getPhysicalX(acc.getRawXpos());
         double rawMouseY = MouseHandlerUtil.getPhysicalY(acc.getRawYpos());
 
-        float normX = Mth.clamp((float) rawMouseX / client.getWindow().getScreenWidth() * 2f - 1f, -1f, 1f);
-        float normY = Mth.clamp((float) rawMouseY / client.getWindow().getScreenHeight() * 2f - 1f, -1f, 1f);
+        float normX = MouseHandlerUtil.normalizedX(rawMouseX);
+        float normY = MouseHandlerUtil.normalizedY(rawMouseY);
 
         if (isFirstPerson) {
             float maxPitch = 90;
@@ -293,6 +293,7 @@ public abstract class CameraMixin {
         long now = System.nanoTime();
         float dt = lastParallaxNanos == 0 ? 0.016f : Math.min((now - lastParallaxNanos) / 1_000_000_000f, 0.1f);
         lastParallaxNanos = now;
+        if (Float.isNaN(targetYaw) || Float.isNaN(targetPitch)) return;
         float alpha = 1f - (float) Math.exp(-dt / (PARALLAX_TAU_MS / 1000f));
         parallaxYawOffset += (targetYaw - parallaxYawOffset) * alpha;
         parallaxPitchOffset += (targetPitch - parallaxPitchOffset) * alpha;

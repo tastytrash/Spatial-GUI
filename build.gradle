@@ -4,12 +4,15 @@ plugins {
     id 'dev.kikugie.loom-back-compat' apply false
     id 'net.neoforged.moddev' version '2.0.147' apply false
     id 'net.neoforged.moddev.legacyforge' version '2.0.147' apply false
-    id 'maven-publish'
     id "me.modmuss50.mod-publish-plugin" version "2.2.1"
 }
 
 version = project.mod_version
 group = project.maven_group
+
+def dotenv = new Properties()
+def envFile = rootProject.file(".env")
+if (envFile.exists()) envFile.withInputStream { dotenv.load(it) }
 
 def dependencyVersions = [
         "1.20.1-forge":    [minecraft: "1.20.1", minecraft_dependency: "1.20.1", forge: "1.20.1-47.2.20", yacl: "3.6.6+1.20.1-forge", obfuscated: true, java: 17],
@@ -103,6 +106,12 @@ base {
 
 jar {
     archiveVersion = ""
+    from("LICENSE.txt") {
+        rename { "${it}_${project.archives_base_name}" }
+    }
+    if (isForge) {
+        manifest.attributes 'MixinConfigs': 'spatial-gui.mixins.json'
+    }
 }
 
 if (isFabric) {
@@ -171,9 +180,6 @@ if (isForge) {
         add sourceSets.main, "spatial-gui.refmap.json"
         config "spatial-gui.mixins.json"
     }
-    jar {
-        manifest.attributes 'MixinConfigs': 'spatial-gui.mixins.json'
-    }
 }
 
 if (isNeoForge) {
@@ -203,12 +209,33 @@ if (isForge) {
 processResources {
     inputs.property "version", project.version
     inputs.property "minecraft_version", project.minecraft_version
+    inputs.property "mod_name", project.mod_name
+    inputs.property "mod_description", project.mod_description
+    inputs.property "mod_author", project.mod_author
+    inputs.property "mod_homepage", project.mod_homepage
+    inputs.property "mod_sources", project.mod_sources
+    inputs.property "mod_issues", project.mod_issues
     filteringCharset "UTF-8"
+
+    if (!isObfuscated) {
+        filesMatching("spatial-gui.mixins.json") {
+            filter { line -> line.contains("\"refmap\"") ? null : line }
+        }
+    }
+
+    if (project.minecraft_version == "1.20.1" || project.minecraft_version == "1.21.1") {
+        exclude "assets/spatial_gui/post_effect/**"
+    } else {
+        exclude "assets/spatial_gui/shaders/post/**"
+        exclude "assets/minecraft/shaders/program/spatial_gui_effect.vsh"
+        exclude "assets/minecraft/shaders/program/*.json"
+    }
 
     if (isFabric) {
         exclude "META-INF/neoforge.mods.toml"
         exclude "META-INF/mods.toml"
         inputs.property "loader_version", project.loader_version
+        inputs.property "loader_min", project.loader_min
         inputs.property "minecraft_dependency", project.minecraft_dependency
         inputs.property "yacl_version", project.yacl_version
         filesMatching("fabric.mod.json") {
@@ -216,7 +243,14 @@ processResources {
                     "minecraft_dependency": project.minecraft_dependency,
                     "minecraft_version": project.minecraft_version,
                     "loader_version": project.loader_version,
-                    "yacl_version": project.yacl_version
+                    "loader_min": project.loader_min,
+                    "yacl_version": project.yacl_version,
+                    "mod_name": project.mod_name,
+                    "mod_description": project.mod_description,
+                    "mod_author": project.mod_author,
+                    "mod_homepage": project.mod_homepage,
+                    "mod_sources": project.mod_sources,
+                    "mod_issues": project.mod_issues
         }
     } else if (isNeoForge) {
         exclude "fabric.mod.json"
@@ -227,7 +261,13 @@ processResources {
             expand "version": project.version,
                     "minecraft_version": project.minecraft_version,
                     "neoforge_version": project.neoforge_version,
-                    "minecraft_dependency": project.minecraft_dependency
+                    "minecraft_dependency": project.minecraft_dependency,
+                    "mod_name": project.mod_name,
+                    "mod_description": project.mod_description,
+                    "mod_author": project.mod_author,
+                    "mod_homepage": project.mod_homepage,
+                    "mod_sources": project.mod_sources,
+                    "mod_issues": project.mod_issues
         }
     } else if (isForge) {
         exclude "fabric.mod.json"
@@ -238,21 +278,21 @@ processResources {
             expand "version": project.version,
                     "minecraft_version": project.minecraft_version,
                     "forge_version": project.forge_version,
-                    "minecraft_dependency": project.minecraft_dependency
+                    "minecraft_dependency": project.minecraft_dependency,
+                    "mod_name": project.mod_name,
+                    "mod_description": project.mod_description,
+                    "mod_author": project.mod_author,
+                    "mod_homepage": project.mod_homepage,
+                    "mod_sources": project.mod_sources,
+                    "mod_issues": project.mod_issues
         }
     }
 }
 
 def targetJavaVersion = dependencyVersions[nodeName]?.java ?: 25
 tasks.withType(JavaCompile).configureEach {
-    // ensure that the encoding is set to UTF-8, no matter what the system default is
-    // this fixes some edge cases with special characters not displaying correctly
-    // see http://yodaconditions.net/blog/fix-for-java-file-encoding-problems-with-gradle.html
-    // If Javadoc is generated, this must be specified in that task too.
     it.options.encoding = "UTF-8"
-    if (targetJavaVersion >= 10 || JavaVersion.current().isJava10Compatible()) {
-        it.options.release.set(targetJavaVersion)
-    }
+    it.options.release.set(targetJavaVersion)
 }
 
 java {
@@ -260,34 +300,7 @@ java {
     if (JavaVersion.current() < javaVersion) {
         toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
     }
-    // Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-    // if it is present.
-    // If you remove this line, sources will not be generated.
     withSourcesJar()
-}
-
-jar {
-    from("LICENSE") {
-        rename { "${it}_${project.archives_base_name}" }
-    }
-}
-
-// configure the maven publication
-publishing {
-    publications {
-        create("mavenJava", MavenPublication) {
-            artifactId = project.archives_base_name
-            from components.java
-        }
-    }
-
-    // See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-    repositories {
-        // Add repositories to publish to here.
-        // Notice: This block does NOT have the same function as the block in the top level.
-        // The repositories here will be used for publishing your artifact, not for
-        // retrieving dependencies.
-    }
 }
 
 if (project.hasProperty('stonecutter')) {
@@ -303,14 +316,15 @@ if (project.hasProperty('stonecutter')) {
         def displayMc = project.minecraft_version == "26.1.2" ? "26.1.x" : project.minecraft_version
         displayName = "[${loaderName} ${displayMc}] v${project.version}"
 
+        def publishMcVersions = [project.minecraft_version]
+        if (project.minecraft_version == "26.1.2") {
+            publishMcVersions.addAll("26.1.1", "26.1")
+        }
+
         curseforge {
             projectId = "1676741"
-            accessToken = providers.gradleProperty("CURSEFORGE_TOKEN")
-            minecraftVersions.add(project.minecraft_version)
-            if (project.minecraft_version == "26.1.2") {
-                minecraftVersions.add("26.1.1")
-                minecraftVersions.add("26.1")
-            }
+            accessToken = providers.provider { dotenv.getProperty("CURSEFORGE_TOKEN") }
+            minecraftVersions.addAll(publishMcVersions)
             client = true
             server = false
             if (isFabric) {
@@ -324,16 +338,11 @@ if (project.hasProperty('stonecutter')) {
 
         modrinth {
             projectId = "zLBn2IE4"
-            accessToken = providers.gradleProperty("MODRINTH_TOKEN")
-            minecraftVersions.add(project.minecraft_version)
-            if (project.minecraft_version == "26.1.2") {
-                minecraftVersions.add("26.1.1")
-                minecraftVersions.add("26.1")
-            }
+            accessToken = providers.provider { dotenv.getProperty("MODRINTH_TOKEN") }
+            minecraftVersions.addAll(publishMcVersions)
             def loaderVersionName = isFabric ? "fabric" : (isForge ? "forge" : "neoforge")
-            def versionMc = project.minecraft_version == "26.1.2" ? "26.1.x" : project.minecraft_version
-            version = "${project.version}-${loaderVersionName}+${versionMc}"
-            displayName = "Spatial GUI ${project.version} (${loaderName} ${versionMc})"
+            version = "${project.version}-${loaderVersionName}+${displayMc}"
+            displayName = "Spatial GUI ${project.version} (${loaderName} ${displayMc})"
             if (isFabric) {
                 requires("fabric-api")
                 requires("yacl")
@@ -343,6 +352,6 @@ if (project.hasProperty('stonecutter')) {
             }
         }
 
-        dryRun = true
+        dryRun = false
     }
 }

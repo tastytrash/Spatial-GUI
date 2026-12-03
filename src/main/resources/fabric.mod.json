@@ -3,13 +3,13 @@
   "id": "spatial_gui",
   "provides": ["spatial-gui"],
   "version": "${version}",
-  "name": "Spatial GUI",
-  "description": "A client-side mod that renders inventory & container screens as a 3D plane.",
-  "authors": [],
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["${mod_author}"],
   "contact": {
-    "homepage": "https://github.com/tastytrash/Spatial-GUI",
-    "sources": "https://github.com/tastytrash/Spatial-GUI",
-    "issues": "https://github.com/tastytrash/Spatial-GUI/issues"
+    "homepage": "${mod_homepage}",
+    "sources": "${mod_sources}",
+    "issues": "${mod_issues}"
   },
   "license": "MIT",
   "icon": "assets/spatial-gui/icon.png",
@@ -26,9 +26,12 @@
     "spatial-gui.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=${loader_version}",
+    "fabricloader": ">=${loader_min}",
     "fabric-api": "*",
     "minecraft": "${minecraft_dependency}",
-    "yet_another_config_lib_v3": ">=${yacl_version}"
+    "yet_another_config_lib_v3": ">=3.6.0"
+  },
+  "suggests": {
+    "modmenu": "*"
   }
 }

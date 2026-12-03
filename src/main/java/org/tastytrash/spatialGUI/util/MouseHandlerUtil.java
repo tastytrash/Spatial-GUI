@@ -2,6 +2,7 @@ package org.tastytrash.spatialGUI.util;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
+import net.minecraft.util.Mth;
 import org.joml.Vector2d;
 import org.tastytrash.spatialGUI.compat.ControlifyCompat;
 import org.tastytrash.spatialGUI.config.ConfigManager;
@@ -287,5 +288,15 @@ public class MouseHandlerUtil {
 
     public static boolean usesRawMouse(net.minecraft.client.gui.screens.Screen screen) {
         return screen != null && screen.getClass().getName().startsWith("dev.tr7zw.itemswapper.");
+    }
+
+    public static float normalizedX(double physicalX) {
+        int width = Minecraft.getInstance().getWindow().getScreenWidth();
+        return width <= 0 ? 0f : Mth.clamp((float) (physicalX / width) * 2f - 1f, -1f, 1f);
+    }
+
+    public static float normalizedY(double physicalY) {
+        int height = Minecraft.getInstance().getWindow().getScreenHeight();
+        return height <= 0 ? 0f : Mth.clamp((float) (physicalY / height) * 2f - 1f, -1f, 1f);
     }
 }

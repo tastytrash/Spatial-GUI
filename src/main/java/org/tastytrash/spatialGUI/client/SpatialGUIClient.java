@@ -181,7 +181,8 @@ public class SpatialGUIClient {
                 || id.contains("ScreenManagerScreen"))
             return false;
 
-        if (!id.matches(".*\\$\\d+$") && !ConfigManager.config().seenScreens.contains(id)) {
+        if (Minecraft.getInstance().isSameThread()
+                && !id.matches(".*\\$\\d+$") && !ConfigManager.config().seenScreens.contains(id)) {
             try {
                 ConfigManager.config().seenScreens.add(id);
             } catch (UnsupportedOperationException e) {

@@ -62,19 +62,19 @@ public final class ConfigProfiles {
         return new ConfigProfiles(Map.of(), new Rules(Map.of()));
     }
 
-    public boolean isEmpty() {
+    public synchronized boolean isEmpty() {
         return profiles.isEmpty() || rules.isEmpty();
     }
 
-    public String summary() {
+    public synchronized String summary() {
         return profiles.size() + " profile(s)";
     }
 
-    public List<String> names() {
+    public synchronized List<String> names() {
         return new ArrayList<>(profiles.keySet());
     }
 
-    public String addNext(SpatialGUIConfig source) {
+    public synchronized String addNext(SpatialGUIConfig source) {
         int number = profiles.size() + 1;
         while (profiles.containsKey("Profile " + number)) number++;
         String name = "Profile " + number;
@@ -88,7 +88,7 @@ public final class ConfigProfiles {
         return true;
     }
 
-    public boolean rename(String oldName, String newName) {
+    public synchronized boolean rename(String oldName, String newName) {
         if (!profiles.containsKey(oldName)) return false;
         if (oldName.equals(newName)) return true;
         if (profiles.containsKey(newName)) return false;
@@ -104,33 +104,33 @@ public final class ConfigProfiles {
         return true;
     }
 
-    public boolean remove(String name) {
+    public synchronized boolean remove(String name) {
         if (name.equals(linked) || !profiles.containsKey(name)) return false;
         profiles.remove(name);
         rules.rules().values().removeIf(name::equals);
         return true;
     }
 
-    public String linked() {
+    public synchronized String linked() {
         return linked;
     }
 
-    public void setLinked(String name) {
+    public synchronized void setLinked(String name) {
         linked = name;
         if (name == null) rules.rules().remove("#all");
         else rules.rules().put("#all", name);
     }
 
-    public void refreshProfile(String name, SpatialGUIConfig config) {
+    public synchronized void refreshProfile(String name, SpatialGUIConfig config) {
         Profile profile = profiles.get(name);
         if (profile != null) profile.settings().putAll(profileSettingsOf(config));
     }
 
-    public String getScreenProfile(String screenClass) {
+    public synchronized String getScreenProfile(String screenClass) {
         return rules.rules().get(screenClass);
     }
 
-    public void setScreenProfile(String screenClass, String profile) {
+    public synchronized void setScreenProfile(String screenClass, String profile) {
         if (profile == null) rules.rules().remove(screenClass);
         else rules.rules().put(screenClass, profile);
     }
@@ -146,13 +146,13 @@ public final class ConfigProfiles {
         }
     }
 
-    public SpatialGUIConfig getProfileConfig(String name, SpatialGUIConfig global) {
+    public synchronized SpatialGUIConfig getProfileConfig(String name, SpatialGUIConfig global) {
         if (name.equals(linked) && profiles.containsKey(name)) return global;
         Profile values = profiles.get(name);
         return values == null ? null : withProfile(global, values);
     }
 
-    public SpatialGUIConfig getProfileForScreen(String screenClass, String category, SpatialGUIConfig global) {
+    public synchronized SpatialGUIConfig getProfileForScreen(String screenClass, String category, SpatialGUIConfig global) {
         String name = rules.profileFor(screenClass, category);
         if (name == null) return null;
         return getProfileConfig(name, global);
@@ -203,7 +203,7 @@ public final class ConfigProfiles {
         }
     }
 
-    public void save(Path path) throws IOException {
+    public synchronized void save(Path path) throws IOException {
         JsonObject profilesObj = new JsonObject();
         for (var profile : profiles.entrySet()) {
             JsonObject values = new JsonObject();
