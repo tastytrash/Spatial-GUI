@@ -285,7 +285,7 @@
   "yacl3.config.spatial-gui:config.hideHotbar": "Hide Hotbar",
   "yacl3.config.spatial-gui:config.hideHotbar.desc": "Hide the hotbar when a screen is open",
   "yacl3.config.spatial-gui:config.hideHud": "Hide HUD",
-  "yacl3.config.spatial-gui:config.hideHud.desc": "Hide all HUD elements when a screen is open",
+  "yacl3.config.spatial-gui:config.hideHud.desc": "Hide all HUD elements when a screen is open, excluding the crosshair (in first-person), and the vignette",
   "yacl3.config.spatial-gui:config.hideShieldInFirstPerson": "Hide Shield in First Person",
   "yacl3.config.spatial-gui:config.hideShieldInFirstPerson.desc": "Hides your held shield when in first person mode",
   "yacl3.config.spatial-gui:config.inventory": "Inventory",

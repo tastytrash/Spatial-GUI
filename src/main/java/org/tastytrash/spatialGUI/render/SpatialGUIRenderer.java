@@ -1,6 +1,7 @@
 package org.tastytrash.spatialGUI.render;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -31,6 +32,7 @@ import net.neoforged.neoforge.common.NeoForge;
 *///? } else if forge {
 /*import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.client.event.ViewportEvent;
+import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.EventPriority;
 import org.tastytrash.spatialGUI.editor.EditorScreen;
@@ -111,6 +113,8 @@ public class SpatialGUIRenderer {
         *///? } else if forge {
         /*MinecraftForge.EVENT_BUS.addListener(this::onScreenRenderPre);
         MinecraftForge.EVENT_BUS.addListener(this::onScreenClosing);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, this::onGuiRenderPre);
+        MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, this::onGuiOverlayPre);
         MinecraftForge.EVENT_BUS.addListener(this::onGuiRenderPost);
         *///? }
     }
@@ -219,7 +223,34 @@ public class SpatialGUIRenderer {
     }
 
     //? if forge {
-    /^private void onGuiRenderPost(net.minecraftforge.client.event.RenderGuiEvent.Post event) {
+    /^private void onGuiRenderPre(net.minecraftforge.client.event.RenderGuiEvent.Pre event) {
+        if (!SpatialGUIClient.shouldHideHud()) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (Minecraft.useFancyGraphics()) mc.gui.renderVignette(event.getGuiGraphics(), mc.getCameraEntity());
+        if (!SpatialGUIClient.shouldHideCrosshair()) {
+            RenderSystem.enableBlend();
+            mc.gui.renderCrosshair(event.getGuiGraphics());
+        }
+        event.setCanceled(true);
+    }
+
+    private void onGuiOverlayPre(net.minecraftforge.client.event.RenderGuiOverlayEvent.Pre event) {
+        if (!SpatialGUIClient.shouldHideHotbar()) return;
+        var overlay = event.getOverlay();
+        if (overlay == VanillaGuiOverlay.HOTBAR.type()
+                || overlay == VanillaGuiOverlay.PLAYER_HEALTH.type()
+                || overlay == VanillaGuiOverlay.ARMOR_LEVEL.type()
+                || overlay == VanillaGuiOverlay.FOOD_LEVEL.type()
+                || overlay == VanillaGuiOverlay.AIR_LEVEL.type()
+                || overlay == VanillaGuiOverlay.MOUNT_HEALTH.type()
+                || overlay == VanillaGuiOverlay.JUMP_BAR.type()
+                || overlay == VanillaGuiOverlay.EXPERIENCE_BAR.type()
+                || overlay == VanillaGuiOverlay.ITEM_NAME.type()) {
+            event.setCanceled(true);
+        }
+    }
+
+    private void onGuiRenderPost(net.minecraftforge.client.event.RenderGuiEvent.Post event) {
         skipWindowOverride = false;
         EditorScreen.drawOverlay(event.getGuiGraphics());
         ProfilePicker.drawOverlay(event.getGuiGraphics());

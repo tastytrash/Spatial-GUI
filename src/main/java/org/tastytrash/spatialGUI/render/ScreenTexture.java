@@ -39,8 +39,8 @@ public class ScreenTexture {
         /*encoder.clearColorTexture(colorTexture, new Vector4f(0.0F, 0.0F, 0.0F, 0.0F));
         if (depthTexture != null) {
             //? if 26.2 {
-            encoder.clearDepthTexture(depthTexture, 0.0);
-            //?} else {
+            /^encoder.clearDepthTexture(depthTexture, 0.0);
+            ^///?} else {
             encoder.clearDepthTexture(depthTexture, 1.0);
             //?}
         }

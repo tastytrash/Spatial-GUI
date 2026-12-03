@@ -144,13 +144,23 @@ public class MouseHandlerMixin {
         }
 
         //? if >=26.3 {
-        /*original.call(handle, outX, outY, xrel, yrel);
+        /*MouseHandlerUtil.handlingMouseMove = true;
+        try {
+            original.call(handle, outX, outY, xrel, yrel);
+        } finally {
+            MouseHandlerUtil.handlingMouseMove = false;
+        }
          *///?} else {
         if (restoreTurn && grabbed && !ignoreFirst && mc.isWindowActive()) {
             this.accumulatedDX += delta[0] - (outX - acc.getRawXpos());
             this.accumulatedDY += delta[1] - (outY - acc.getRawYpos());
         }
-        original.call(handle, outX, outY);
+        MouseHandlerUtil.handlingMouseMove = true;
+        try {
+            original.call(handle, outX, outY);
+        } finally {
+            MouseHandlerUtil.handlingMouseMove = false;
+        }
         //?}
     }
 
@@ -169,6 +179,11 @@ public class MouseHandlerMixin {
         this.accumulatedDY = 0.0;
         *///?}
         ci.cancel();
+    }
+
+    @Inject(method = "releaseMouse", at = @At("HEAD"), cancellable = true)
+    private void spatialGUI$ignoreReleaseDuringMove(CallbackInfo ci) {
+        if (MouseHandlerUtil.handlingMouseMove && SpatialGUIRenderer.isCrosshairModeActive() && !EditorMode.mouseFree()) ci.cancel();
     }
 
     @Inject(method = "releaseMouse", at = @At("HEAD"))

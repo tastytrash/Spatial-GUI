@@ -23,6 +23,8 @@ public class MouseHandlerUtil {
 
     private static boolean weGrabbedMouse = false;
 
+    public static boolean handlingMouseMove;
+
     private static double physicalX = Double.NaN;
     private static double physicalY = Double.NaN;
 
