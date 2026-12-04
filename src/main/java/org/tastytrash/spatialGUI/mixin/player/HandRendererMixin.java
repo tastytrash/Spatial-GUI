@@ -29,7 +29,7 @@ import org.tastytrash.spatialGUI.client.SpatialGUIClient;
 //? if >26.2 {
 /*@Mixin(FirstPersonHandsAndItemsRenderer.class)
 public class HandRendererMixin {
-    @ModifyVariable(method = "submitArmWithItem", at = @At("HEAD"), argsOnly = true, name = "inverseArmHeight")
+    @ModifyVariable(method = "submitArmWithItem", at = @At("HEAD"), argsOnly = true, ordinal = 3)
     private float spatialGUI$pokeHand(float inverseArmHeight) {
         return inverseArmHeight + SpatialGUIClient.handPokeOffset();
     }

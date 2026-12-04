@@ -28,8 +28,9 @@ public class MinecraftMixin {
             index = 0
     )
     private boolean spatialGUI$renderWorldInForcedFrame(boolean original) {
+        var mc = Minecraft.getInstance();
         var screen = SpatialGUIRenderer.currentScreen();
-        if (original || screen == null || Minecraft.getInstance().level == null
+        if (original || screen == null || mc.level == null || mc.gameMode == null || mc.player == null
                 || ConfigManager.config() == null || !ConfigManager.config().enabled) {
             return original;
         }

@@ -321,10 +321,13 @@ if (project.hasProperty('stonecutter')) {
             publishMcVersions.addAll("26.1.1", "26.1")
         }
 
+        def loaderVersionName = isFabric ? "fabric" : (isForge ? "forge" : "neoforge")
+
         curseforge {
             projectId = "1676741"
             accessToken = providers.provider { dotenv.getProperty("CURSEFORGE_TOKEN") }
             minecraftVersions.addAll(publishMcVersions)
+            version = "${project.version}-${loaderVersionName}+${displayMc}"
             client = true
             server = false
             if (isFabric) {
@@ -340,7 +343,6 @@ if (project.hasProperty('stonecutter')) {
             projectId = "zLBn2IE4"
             accessToken = providers.provider { dotenv.getProperty("MODRINTH_TOKEN") }
             minecraftVersions.addAll(publishMcVersions)
-            def loaderVersionName = isFabric ? "fabric" : (isForge ? "forge" : "neoforge")
             version = "${project.version}-${loaderVersionName}+${displayMc}"
             displayName = "Spatial GUI ${project.version} (${loaderName} ${displayMc})"
             if (isFabric) {
