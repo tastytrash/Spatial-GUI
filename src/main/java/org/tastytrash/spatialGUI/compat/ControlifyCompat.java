@@ -156,6 +156,7 @@ public final class ControlifyCompat {
 *///?}
 
 //? if >=26.1.2 {
+//? if controlify {
 import dev.isxander.controlify.api.input.LogicalInput;
 import dev.isxander.controlify.api.screenop.VirtualMouse;
 import dev.isxander.controlify.api.utils.event.EventSource;
@@ -172,19 +173,19 @@ import dev.isxander.controlify.impl.utils.ControllerUtils;
 /*import net.minecraft.client.gui.GuiPipeline;
 *///?} else {
 import net.minecraft.client.renderer.RenderPipelines;
- //?}
+//?}
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.resources.Identifier;
 import org.joml.Vector2d;
-import org.tastytrash.spatialGUI.api.SpatialGUIAPI;
-import org.tastytrash.spatialGUI.editor.EditorScreen;
 import org.tastytrash.spatialGUI.util.DrawUtil;
-import org.tastytrash.spatialGUI.util.MouseHandlerUtil;
-
 import java.util.HashMap;
 import java.util.Map;
+//?}
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import org.tastytrash.spatialGUI.api.SpatialGUIAPI;
+import org.tastytrash.spatialGUI.editor.EditorScreen;
+import org.tastytrash.spatialGUI.util.MouseHandlerUtil;
 //? if fabric {
 import net.fabricmc.loader.api.FabricLoader;
 //?} else {
@@ -225,6 +226,7 @@ public final class ControlifyCompat {
         if (LOADED) Bridge.drawCursor((GuiGraphicsExtractor) g);
     }
 
+    //? if controlify {
     private static final class Bridge {
         private static final Identifier CURSOR_TEXTURE = CUtil.rl("textures/gui/virtual_mouse.png");
         private static VirtualMouse overriddenMouse;
@@ -313,5 +315,14 @@ public final class ControlifyCompat {
             return context == null ? null : context.virtualMouse();
         }
     }
+    //?} else {
+    /*private static final class Bridge {
+        static boolean isCursorEnabled() { return false; }
+        static void forceCursor(boolean wanted) {}
+        static double[] readLookStick() { return null; }
+        static void drawCursor(GuiGraphicsExtractor g) {}
+        static void renderCursor(GuiGraphicsExtractor g) {}
+    }
+    *///?}
 }
 //?}

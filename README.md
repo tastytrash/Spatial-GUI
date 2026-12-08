@@ -111,6 +111,6 @@ Translations are very welcome. If you'd like to help, reach out to me on Discord
 ### Special thanks to:
 nullsoepic, Dizabanik: code contributions and fixes  
 DevPunchyMan & Godku (Punchy Guys Studios): adding Spatial GUI compatibility to their mods
-BUILDLCS (Brazilian Portuguese) and suheckii (Russian): translations  
+Merzouuu (Polish), BUILDLCS (Brazilian Portuguese), suheckii (Russian): translations  
 22SSendo, jankeverse, Talbone: great feature suggestions  
 Anyone else who reported bugs or suggested features :)
