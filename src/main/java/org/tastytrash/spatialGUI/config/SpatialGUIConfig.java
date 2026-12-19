@@ -465,6 +465,11 @@ public class SpatialGUIConfig {
     @TickBox
     public boolean fallbackToFirstPersonOnBlockCollision = false;
 
+    @SerialEntry
+    @AutoGen(category = "thirdPerson", group = "camera")
+    @TickBox
+    public boolean hidePlayerHeadWhenCameraClose = true;
+
     @MasterTickBox(value = {"adjustAvatarForFrontView"})
     @SerialEntry
     @AutoGen(category = "thirdPerson", group = "camera")

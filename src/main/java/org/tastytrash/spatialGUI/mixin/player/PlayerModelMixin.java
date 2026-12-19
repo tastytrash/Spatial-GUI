@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.tastytrash.spatialGUI.client.SpatialGUIClient;
+import org.tastytrash.spatialGUI.config.ConfigManager;
 import org.tastytrash.spatialGUI.render.SpatialGUIRenderer;
 
 //? if >1.21.1 {
@@ -23,16 +24,24 @@ import net.minecraft.world.entity.LivingEntity;
 @Mixin(PlayerModel.class)
 public class PlayerModelMixin {
     @Unique private static final double HIDE_DISTANCE_SQ = 0.6 * 0.6;
-    @Unique private boolean spatialGUI$headHidden = false;
+    @Unique private static ModelPart spatialGUI$hiddenHead;
+    @Unique private static ModelPart spatialGUI$hiddenHat;
+    @Unique private static boolean spatialGUI$hatWasVisible;
 
     @Unique
-    private void spatialGUI$hideHead(ModelPart head, ModelPart hat, double x, double y, double z, float eyeHeight) {
-        if (spatialGUI$headHidden) {
-            head.visible = true;
-            hat.visible = true;
-            spatialGUI$headHidden = false;
-        }
+    private static void spatialGUI$restoreHead() {
+        if (spatialGUI$hiddenHead == null) return;
+        spatialGUI$hiddenHead.visible = true;
+        spatialGUI$hiddenHat.visible = spatialGUI$hatWasVisible;
+        spatialGUI$hiddenHead = null;
+        spatialGUI$hiddenHat = null;
+    }
 
+    @Unique
+    private void spatialGUI$hideHead(ModelPart head, ModelPart hat, double x, double y, double z, float eyeHeight, boolean isLocalPlayer) {
+        spatialGUI$restoreHead();
+
+        if (!isLocalPlayer) return;
         if (!SpatialGUIRenderer.renderingLevel) return;
 
         var renderer = SpatialGUIClient.renderer();
@@ -43,34 +52,42 @@ public class PlayerModelMixin {
         if (!renderer.shouldCapture() && !renderer.isClosing() && !SpatialGUIClient.getWasClosing()) {
             return;
         }
+        if (!ConfigManager.config().hidePlayerHeadWhenCameraClose) {
+            return;
+        }
 
         double dx = cameraPos.x - x;
         double dy = cameraPos.y - (y + eyeHeight);
         double dz = cameraPos.z - z;
         if (dx * dx + dy * dy + dz * dz < HIDE_DISTANCE_SQ) {
+            spatialGUI$hiddenHead = head;
+            spatialGUI$hiddenHat = hat;
+            spatialGUI$hatWasVisible = hat.visible;
             head.visible = false;
             hat.visible = false;
-            spatialGUI$headHidden = true;
         }
     }
 
     //? if >1.21.1 {
+    @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)V", at = @At("HEAD"))
+    private void spatialGUI$restoreHeadBeforeAnim(AvatarRenderState state, CallbackInfo ci) {
+        spatialGUI$restoreHead();
+    }
+
     @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;)V", at = @At("TAIL"))
     private void spatialGUI$hideHeadWhenCameraIsClose(AvatarRenderState state, CallbackInfo ci) {
         Minecraft client = Minecraft.getInstance();
         LocalPlayer player = client.player;
-        if (player == null || client.level == null) return;
-        if (state.id != player.getId()) return;
+        if (client.level == null) return;
 
         PlayerModel model = (PlayerModel) (Object) this;
-        spatialGUI$hideHead(model.head, model.hat, state.x, state.y, state.z, state.eyeHeight);
+        spatialGUI$hideHead(model.head, model.hat, state.x, state.y, state.z, state.eyeHeight, player != null && state.id == player.getId());
     }
     //?} else {
     /*@Inject(method = "setupAnim(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V", at = @At("TAIL"))
     private void spatialGUI$hideHeadWhenCameraIsClose(LivingEntity entity, float f, float g, float h, float i, float j, CallbackInfo ci) {
-        if (entity != Minecraft.getInstance().player) return;
         PlayerModel<?> model = (PlayerModel<?>) (Object) this;
-        spatialGUI$hideHead(model.head, model.hat, entity.getX(), entity.getY(), entity.getZ(), entity.getEyeHeight());
+        spatialGUI$hideHead(model.head, model.hat, entity.getX(), entity.getY(), entity.getZ(), entity.getEyeHeight(), entity == Minecraft.getInstance().player);
     }
     *///?}
 }

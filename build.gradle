@@ -27,8 +27,8 @@ def dependencyVersions = [
         "26.3-fabric":     [minecraft: "26.3", minecraft_dependency: "26.3", fabric: "0.160.5+26.3", yacl: "3.9.7+26.3-fabric", modmenu: "21.0.0-beta.1", java: 25],
         "26.2-neoforge":   [minecraft: "26.2", minecraft_dependency: "26.2", neoforge: "26.2.0.60", yacl: "3.9.7+26.2-neoforge", java: 25],
         "26.3-neoforge":   [minecraft: "26.3", minecraft_dependency: "26.3", neoforge: "26.3.0.10-beta", yacl: "3.9.7+26.3-neoforge", java: 25],
-        "26.4-fabric":     [minecraft: "26.4", minecraft_dependency: "26.4", fabric: "0.169.2+26.4", yacl: "3.9.11+26.4-fabric", modmenu: "22.0.0-beta.2", java: 25],
-        "26.4-neoforge":   [minecraft: "26.4", minecraft_dependency: "26.4", neoforge: "26.4.0.0-beta", yacl: "3.9.11+26.4-neoforge", java: 25],
+        "26.4-fabric":   [minecraft: "26.4", minecraft_dependency: ">=26.4 <=26.4.1", fabric: "0.169.4+26.4", yacl: "3.9.12+26.4-fabric", modmenu: "22.0.0-rc.1", java: 25],
+        "26.4-neoforge": [minecraft: "26.4", minecraft_dependency: ">=26.4 <=26.4.1", neoforge: "26.4.0.34-beta", yacl: "3.9.12+26.4-neoforge", java: 25],
 ]
 
 def nodeName = stonecutter.current.project
@@ -101,7 +101,8 @@ if (project.hasProperty('stonecutter')) {
 }
 
 base {
-    archivesName = "${project.archives_base_name}-${project.version}+${project.minecraft_version}-${loader}"
+    def jarMc = project.minecraft_version == "26.4.1" ? "26.4" : (project.minecraft_version == "26.1.2" ? "26.1" : project.minecraft_version)
+    archivesName = "${project.archives_base_name}-${project.version}+${jarMc}-${loader}"
 }
 
 jar {
@@ -116,7 +117,8 @@ jar {
 
 if (isFabric) {
     tasks.withType(RemapJarTask).configureEach {
-        archiveBaseName = "${project.archives_base_name}-${project.version}+${project.minecraft_version}-${loader}"
+        def jarMc = project.minecraft_version == "26.4.1" ? "26.4" : (project.minecraft_version == "26.1.2" ? "26.1" : project.minecraft_version)
+        archiveBaseName = "${project.archives_base_name}-${project.version}+${jarMc}-${loader}"
         archiveVersion = ""
     }
 }
@@ -319,10 +321,13 @@ if (project.hasProperty('stonecutter')) {
         modLoaders.add(loader)
 
         def loaderName = isFabric ? "Fabric" : (isForge ? "Forge" : "NeoForge")
-        def displayMc = project.minecraft_version == "26.1.2" ? "26.1.x" : project.minecraft_version
+        def displayMc = project.minecraft_version == "26.4.1" ? "26.4" : (project.minecraft_version == "26.1.2" ? "26.1" : project.minecraft_version)
         displayName = "[${loaderName} ${displayMc}] v${project.version}"
 
         def publishMcVersions = [project.minecraft_version]
+        if (project.minecraft_version == "26.4") {
+            publishMcVersions.addAll("26.4.1")
+        }
         if (project.minecraft_version == "26.1.2") {
             publishMcVersions.addAll("26.1.1", "26.1")
         }
