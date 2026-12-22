@@ -32,6 +32,7 @@
     "player.PlayerModelMixin",
     "render.CameraMixin",
     "render.EntityRenderDispatcherMixin",
+    "render.GameRendererBobMixin",
     "render.GameRendererMixin",
     "render.GlStateManagerMixin",
     "render.ItemColorsMixin",

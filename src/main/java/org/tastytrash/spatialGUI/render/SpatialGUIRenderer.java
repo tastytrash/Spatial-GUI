@@ -9,6 +9,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
 import org.joml.Vector2d;
 import org.tastytrash.spatialGUI.client.SpatialGUIClient;
 import org.tastytrash.spatialGUI.compat.ControlifyCompat;
@@ -66,6 +67,7 @@ public class SpatialGUIRenderer {
     public static boolean skipWindowOverride = false;
     public static GuiGraphicsExtractor cursorTarget = null;
     public static boolean renderingLevel = false;
+    public static final Matrix4f inverseBob = new Matrix4f();
 
     private final ScreenTexture screenTexture;
     private final ScreenExtractor screenExtractor;
