@@ -14,6 +14,14 @@ import org.tastytrash.spatialGUI.editor.EditorScreen;
 import org.tastytrash.spatialGUI.render.SpatialGUIRenderer;
 import org.tastytrash.spatialGUI.SpatialGUI;
 import org.tastytrash.spatialGUI.config.SpatialGUIConfig;
+import org.tastytrash.spatialGUI.screenmanager.ScreenManagerScreen;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.regex.Pattern;
+
 //? if fabric {
  import net.fabricmc.api.ClientModInitializer;
  import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
@@ -58,6 +66,30 @@ public class SpatialGUIClient {
     private static Vec3 screenAnchorDelta = Vec3.ZERO;
     private static boolean wasClosing = false;
     private static boolean inShouldHookScreen = false;
+
+    private static final String[] EXCLUDED_NAMES = {
+            "TitleScreen", "ReceivingLevelScreen", "LevelLoadingScreen", "yacl", "Reconfig",
+            "Progress", "GenericMessage", "Disconnected", "ConnectScreen", "GenericDirtMessage", "GenericWaiting",
+            "WaitingForResponse", "JoinMultiplayer", "SelectWorld", "ErrorScreen", "OutOfMemory",
+            "DatapackLoadFailure", "WinScreen", "FileFixer"
+    };
+    private static final Pattern ANONYMOUS_CLASS = Pattern.compile(".*\\$\\d+$");
+    private static final Set<String> recordedScreens = new HashSet<>();
+
+    private record ScreenInfo(String id, boolean excluded, boolean locked, boolean anonymous) {}
+
+    private static ScreenInfo screenInfo(Class<?> type) {
+        String id = type.getName();
+        boolean excluded = false;
+        for (String part : EXCLUDED_NAMES) {
+            if (id.contains(part)) {
+                excluded = true;
+                break;
+            }
+        }
+        boolean locked = id.startsWith("net.minecraft.") || id.contains("yacl");
+        return new ScreenInfo(id, excluded, locked, ANONYMOUS_CLASS.matcher(id).matches());
+    }
 
     //? if fabric {
     @Override
@@ -148,9 +180,10 @@ public class SpatialGUIClient {
          || screen instanceof net.minecraft.client.gui.screens.ReceivingLevelScreen) return false;
         *///?}
 
-        if (ConfigManager.config() == null) return false;
-        if (Minecraft.getInstance().level == null) return false;
+        SpatialGUIConfig config = SpatialGUI.config;
+        if (config == null || screen instanceof ScreenManagerScreen) return false;
         var client = Minecraft.getInstance();
+        if (client.level == null) return false;
         boolean isFirstPerson;
 
         if (inShouldHookScreen) {
@@ -164,49 +197,28 @@ public class SpatialGUIClient {
             }
         }
 
-        if (isFirstPerson && ConfigManager.config().disableFirstPerson) return false;
-        if (!isFirstPerson && ConfigManager.config().disableThirdPerson) return false;
+        if (isFirstPerson && config.disableFirstPerson) return false;
+        if (!isFirstPerson && config.disableThirdPerson) return false;
 
-        String id = screen.getClass().getName();
-        if (id.contains("TitleScreen") || id.contains("ReceivingLevelScreen")
-                || id.contains("LevelLoadingScreen") || id.contains("ChatScreen")
-                || id.contains("yacl") || id.contains("Reconfig")
-                || id.contains("Progress") || id.contains("GenericMessage")
-                || id.contains("Disconnected") || id.contains("ConnectScreen")
-                || id.contains("GenericDirtMessage") || id.contains("GenericWaiting")
-                || id.contains("WaitingForResponse") || id.contains("JoinMultiplayer")
-                || id.contains("SelectWorld") || id.contains("ErrorScreen")
-                || id.contains("OutOfMemory") || id.contains("DatapackLoadFailure")
-                || id.contains("WinScreen") || id.contains("FileFixer")
-                || id.contains("ScreenManagerScreen"))
-            return false;
+        ScreenInfo info = screenInfo(screen.getClass());
+        String id = info.id();
+        boolean listable = !info.anonymous() && (!info.excluded() || !info.locked());
+        if (listable && client.isSameThread() && recordedScreens.add(id)) recordSeen(config, id);
 
-        if (Minecraft.getInstance().isSameThread()
-                && !id.matches(".*\\$\\d+$") && !ConfigManager.config().seenScreens.contains(id)) {
-            try {
-                ConfigManager.config().seenScreens.add(id);
-            } catch (UnsupportedOperationException e) {
-                ConfigManager.config().seenScreens = new java.util.ArrayList<>(ConfigManager.config().seenScreens);
-                ConfigManager.config().seenScreens.add(id);
-            }
-        }
+        if (config.disabledScreens.contains(id)) return false;
+        boolean enabled = config.enabledScreens.contains(id);
+        if (info.excluded() && (info.locked() || !enabled)) return false;
 
-        if (ConfigManager.config().disabledScreens.contains(id)) return false;
+        if (screen instanceof InventoryScreen || screen instanceof CreativeModeInventoryScreen) return config.inventory;
+        if (screen instanceof AbstractContainerScreen<?>) return config.containers;
+        return enabled || config.allScreens;
+    }
 
-        boolean categorized = true;
-        boolean toggle;
-        if (screen instanceof InventoryScreen || screen instanceof CreativeModeInventoryScreen) {
-            toggle = ConfigManager.config().inventory;
-        } else if (screen instanceof AbstractContainerScreen<?>) {
-            toggle = ConfigManager.config().containers;
-        } else {
-            categorized = false;
-            toggle = false;
-        }
-
-        if (categorized) return toggle;
-        if (ConfigManager.config().enabledScreens.contains(id)) return true;
-        return ConfigManager.config().allScreens && Minecraft.getInstance().level != null;
+    private static void recordSeen(SpatialGUIConfig config, String id) {
+        if (config.seenScreens.contains(id)) return;
+        List<String> seen = new ArrayList<>(config.seenScreens);
+        seen.add(id);
+        config.seenScreens = seen;
     }
 
     public static void showScreen(Minecraft client, Screen screen) {

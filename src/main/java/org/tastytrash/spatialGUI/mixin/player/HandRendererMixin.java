@@ -29,12 +29,12 @@ import org.tastytrash.spatialGUI.client.SpatialGUIClient;
 //? if >26.2 {
 /*@Mixin(FirstPersonHandsAndItemsRenderer.class)
 public class HandRendererMixin {
-    @ModifyVariable(method = "submitArmWithItem", at = @At("HEAD"), argsOnly = true, ordinal = 3)
+    @ModifyVariable(method = "submitArmWithItem", at = @At("HEAD"), argsOnly = true, ordinal = 3, require = 0)
     private float spatialGUI$pokeHand(float inverseArmHeight) {
         return inverseArmHeight + SpatialGUIClient.handPokeOffset();
     }
 
-    @Inject(method = "submitArmWithItem", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "submitArmWithItem", at = @At("HEAD"), cancellable = true, require = 0)
     private void spatialGUI$hideShield(PlayerRenderState playerState, FirstPersonHandsAndItemsRenderState state, float partialTicks, float xRot, InteractionHand hand, float attack, ItemStack itemStack, float inverseArmHeight, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, CallbackInfo ci) {
         if (itemStack.getItem() == Items.SHIELD) {
             var renderer = SpatialGUIClient.renderer();
@@ -54,13 +54,13 @@ public class HandRendererMixin {
             //?} else {
             /*"submitArmWithItem"
             *///?}
-    }, at = @At("HEAD"), argsOnly = true, ordinal = 3)
+    }, at = @At("HEAD"), argsOnly = true, ordinal = 3, require = 0)
     private float spatialGUI$pokeHand(float inverseArmHeight) {
         return inverseArmHeight + SpatialGUIClient.handPokeOffset();
     }
 
     //? if 26.2 {
-    /*@Inject(method = "submitArmWithItem", at = @At("HEAD"), cancellable = true)
+    /*@Inject(method = "submitArmWithItem", at = @At("HEAD"), cancellable = true, require = 0)
     private void spatialGUI$hideShield(AbstractClientPlayer player, float frameInterp, float xRot, InteractionHand hand, float attack, ItemStack itemStack, float inverseArmHeight, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, CallbackInfo ci) {
         if (itemStack.getItem() == Items.SHIELD) {
             var renderer = SpatialGUIClient.renderer();
@@ -70,7 +70,7 @@ public class HandRendererMixin {
         }
     }
     *///?} else if >1.21.1 {
-    @Inject(method = "renderArmWithItem", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "renderArmWithItem", at = @At("HEAD"), cancellable = true, require = 0)
     private void spatialGUI$hideShield(AbstractClientPlayer player, float frameInterp, float xRot, InteractionHand hand, float attack, ItemStack itemStack, float inverseArmHeight, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, CallbackInfo ci) {
         if (itemStack.getItem() == Items.SHIELD) {
             var renderer = SpatialGUIClient.renderer();
@@ -80,7 +80,7 @@ public class HandRendererMixin {
         }
     }
     //?} else {
-    /*@Inject(method = "renderArmWithItem", at = @At("HEAD"), cancellable = true)
+    /*@Inject(method = "renderArmWithItem", at = @At("HEAD"), cancellable = true, require = 0)
     private void spatialGUI$hideShield(AbstractClientPlayer player, float frameInterp, float xRot, InteractionHand hand, float attack, ItemStack itemStack, float inverseArmHeight, PoseStack poseStack, MultiBufferSource buffer, int lightCoords, CallbackInfo ci) {
         if (itemStack.getItem() == Items.SHIELD) {
             var renderer = SpatialGUIClient.renderer();

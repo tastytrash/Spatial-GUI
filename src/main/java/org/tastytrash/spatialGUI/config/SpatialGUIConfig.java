@@ -50,8 +50,27 @@ public class SpatialGUIConfig {
                             .build())
                     .build();
 
+    private static boolean migrationChecked = false;
+
     public static SpatialGUIConfig get() {
-        return HANDLER.instance();
+        SpatialGUIConfig config = HANDLER.instance();
+        if (!migrationChecked) {
+            migrationChecked = true;
+            config.migrate();
+        }
+        return config;
+    }
+
+    private void migrate() {
+        if (configVersion >= 2) return;
+        String chatScreen = "net.minecraft.client.gui.screens.ChatScreen";
+        if (disabledScreens == null) disabledScreens = new ArrayList<>();
+        if (enabledScreens == null) enabledScreens = new ArrayList<>();
+        if (!enabledScreens.contains(chatScreen) && !disabledScreens.contains(chatScreen)) {
+            disabledScreens.add(chatScreen);
+        }
+        configVersion = 2;
+        HANDLER.save();
     }
 
     // ========
@@ -147,10 +166,13 @@ public class SpatialGUIConfig {
     public List<String> enabledScreens = defaultEnabledScreens();
 
     @SerialEntry
-    public List<String> disabledScreens = new ArrayList<>();
+    public List<String> disabledScreens = defaultDisabledScreens();
 
     @SerialEntry
     public List<String> seenScreens = new ArrayList<>();
+
+    @SerialEntry
+    public int configVersion = 1;
 
     // ==========
     // appearance
@@ -831,6 +853,10 @@ public class SpatialGUIConfig {
         return (float) targetFov;
     }
 
+
+    private static List<String> defaultDisabledScreens() {
+        return new ArrayList<>(List.of("net.minecraft.client.gui.screens.ChatScreen"));
+    }
 
     private static List<String> defaultEnabledScreens() {
         String pkg = "net.minecraft.client.gui.screens.inventory.";

@@ -44,7 +44,8 @@ public class AvatarRendererMixin {
         var renderer = SpatialGUIClient.renderer();
         boolean closing = renderer.isClosing() && !renderer.isClosingFirstPerson();
 
-        if (!(renderer.shouldCapture() || closing) || !SpatialGUIClient.isEnabled()) {
+        if (!(renderer.shouldCapture() || closing) || !SpatialGUIClient.isEnabled()
+                || (!closing && SpatialGUIClient.getEffectiveFirstPersonMode())) {
             renderer.poseStarted = false;
             return null;
         }
