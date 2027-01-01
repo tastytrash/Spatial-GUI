@@ -15,20 +15,20 @@ def envFile = rootProject.file(".env")
 if (envFile.exists()) envFile.withInputStream { dotenv.load(it) }
 
 def dependencyVersions = [
-        "1.20.1-forge":    [minecraft: "1.20.1", minecraft_dependency: "1.20.1", forge: "1.20.1-47.2.20", yacl: "3.6.6+1.20.1-forge", obfuscated: true, java: 17],
+        "1.20.1-forge":    [minecraft: "1.20.1", minecraft_dependency: "[1.20.1]", forge: "1.20.1-47.2.20", yacl: "3.6.6+1.20.1-forge", obfuscated: true, java: 17],
         "1.20.1-fabric":   [minecraft: "1.20.1", minecraft_dependency: "1.20.1", fabric: "0.92.2+1.20.1", loader: "0.18.4", yacl: "3.6.6+1.20.1-fabric", modmenu: "7.2.2", obfuscated: true, java: 17],
-        "1.21.1-neoforge": [minecraft: "1.21.1", minecraft_dependency: "1.21.1", neoforge: "21.1.240", yacl: "3.6.1+1.21-neoforge", obfuscated: true, java: 21],
+        "1.21.1-neoforge": [minecraft: "1.21.1", minecraft_dependency: "[1.21.1]", neoforge: "21.1.240", yacl: "3.6.1+1.21-neoforge", obfuscated: true, java: 21],
         "1.21.1-fabric":   [minecraft: "1.21.1", minecraft_dependency: "1.21.1", fabric: "0.116.0+1.21.1", loader: "0.18.4", yacl: "3.6.1+1.21-fabric", modmenu: "11.0.4", obfuscated: true, java: 21],
-        "1.21.11-neoforge":[minecraft: "1.21.11", minecraft_dependency: ">=1.21.6 <=1.21.11", neoforge: "21.11.42", yacl: "3.8.2+1.21.11-neoforge", obfuscated: true, java: 21],
+        "1.21.11-neoforge":[minecraft: "1.21.11", minecraft_dependency: "[1.21.11]", neoforge: "21.11.42", yacl: "3.8.2+1.21.11-neoforge", obfuscated: true, java: 21],
         "1.21.11-fabric":  [minecraft: "1.21.11", minecraft_dependency: ">=1.21.6 <=1.21.11", fabric: "0.140.0+1.21.11", loader: "0.18.4", yacl: "3.8.2+1.21.11-fabric", modmenu: "17.0.0", obfuscated: true, java: 21],
         "26.1.2-fabric":   [minecraft: "26.1.2", minecraft_dependency: ">=26.1 <=26.1.2", fabric: "0.150.0+26.1.2", loader_min: "0.18.4", yacl: "3.9.4+26.1-fabric", modmenu: "18.0.0", java: 25],
-        "26.1.2-neoforge": [minecraft: "26.1.2", minecraft_dependency: ">=26.1 <=26.1.2", neoforge: "26.1.0.19-beta", yacl: "3.9.4+26.1-neoforge", java: 25],
+        "26.1.2-neoforge": [minecraft: "26.1.2", minecraft_dependency: "[26.1,26.1.2]", neoforge: "26.1.0.19-beta", yacl: "3.9.4+26.1-neoforge", java: 25],
         "26.2-fabric":     [minecraft: "26.2", minecraft_dependency: "26.2", fabric: "0.155.2+26.2", loader_min: "0.18.4", yacl: "3.9.7+26.2-fabric", modmenu: "20.0.1", java: 25],
         "26.3-fabric":     [minecraft: "26.3", minecraft_dependency: "26.3", fabric: "0.160.5+26.3", loader_min: "0.18.4", yacl: "3.9.7+26.3-fabric", modmenu: "21.0.0-beta.1", java: 25],
-        "26.2-neoforge":   [minecraft: "26.2", minecraft_dependency: "26.2", neoforge: "26.2.0.60", yacl: "3.9.7+26.2-neoforge", java: 25],
-        "26.3-neoforge":   [minecraft: "26.3", minecraft_dependency: "26.3", neoforge: "26.3.0.10-beta", yacl: "3.9.7+26.3-neoforge", java: 25],
+        "26.2-neoforge":   [minecraft: "26.2", minecraft_dependency: "[26.2]", neoforge: "26.2.0.60", yacl: "3.9.7+26.2-neoforge", java: 25],
+        "26.3-neoforge":   [minecraft: "26.3", minecraft_dependency: "[26.3]", neoforge: "26.3.0.10-beta", yacl: "3.9.7+26.3-neoforge", java: 25],
         "26.4-fabric":     [minecraft: "26.4", minecraft_dependency: ">=26.4 <=26.4.1", fabric: "0.169.4+26.4", loader_min: "0.18.4", yacl: "3.9.12+26.4-fabric", modmenu: "22.0.0-rc.1", java: 25],
-        "26.4-neoforge":   [minecraft: "26.4", minecraft_dependency: ">=26.4 <=26.4.1", neoforge: "26.4.0.34-beta", yacl: "3.9.12+26.4-neoforge", java: 25],
+        "26.4-neoforge":   [minecraft: "26.4", minecraft_dependency: "[26.4,26.4.1]", neoforge: "26.4.0.34-beta", yacl: "3.9.12+26.4-neoforge", java: 25],
 ]
 
 def nodeName = stonecutter.current.project
@@ -103,9 +103,10 @@ if (project.hasProperty('stonecutter')) {
     }
 }
 
+def displayMc = project.minecraft_version == "26.1.2" ? "26.1" : project.minecraft_version
+
 base {
-    def jarMc = project.minecraft_version == "26.4.1" ? "26.4" : (project.minecraft_version == "26.1.2" ? "26.1" : project.minecraft_version)
-    archivesName = "${project.archives_base_name}-${project.version}+${jarMc}-${loader}"
+    archivesName = "${project.archives_base_name}-${project.version}+${displayMc}-${loader}"
 }
 
 jar {
@@ -120,8 +121,7 @@ jar {
 
 if (isFabric) {
     tasks.withType(RemapJarTask).configureEach {
-        def jarMc = project.minecraft_version == "26.4.1" ? "26.4" : (project.minecraft_version == "26.1.2" ? "26.1" : project.minecraft_version)
-        archiveBaseName = "${project.archives_base_name}-${project.version}+${jarMc}-${loader}"
+        archiveBaseName = "${project.archives_base_name}-${project.version}+${displayMc}-${loader}"
         archiveVersion = ""
     }
 }
@@ -212,14 +212,22 @@ if (isForge) {
 }
 
 processResources {
-    inputs.property "version", project.version
+    def metadataFile = isFabric ? "fabric.mod.json" : (isNeoForge ? "META-INF/neoforge.mods.toml" : "META-INF/mods.toml")
+    def props = [
+            version: project.version,
+            minecraft_dependency: project.minecraft_dependency,
+            mod_name: project.mod_name,
+            mod_description: project.mod_description,
+            mod_author: project.mod_author,
+            mod_homepage: project.mod_homepage,
+            mod_sources: project.mod_sources,
+            mod_issues: project.mod_issues
+    ]
+    if (isFabric) props.loader_min = project.loader_min
+    if (isNeoForge) props.neoforge_version = project.neoforge_version
+
+    inputs.properties(props)
     inputs.property "minecraft_version", project.minecraft_version
-    inputs.property "mod_name", project.mod_name
-    inputs.property "mod_description", project.mod_description
-    inputs.property "mod_author", project.mod_author
-    inputs.property "mod_homepage", project.mod_homepage
-    inputs.property "mod_sources", project.mod_sources
-    inputs.property "mod_issues", project.mod_issues
     filteringCharset "UTF-8"
 
     if (!isObfuscated) {
@@ -242,62 +250,8 @@ processResources {
         }
     }
 
-    if (isFabric) {
-        exclude "META-INF/neoforge.mods.toml"
-        exclude "META-INF/mods.toml"
-        inputs.property "loader_version", project.loader_version
-        inputs.property "loader_min", project.loader_min
-        inputs.property "minecraft_dependency", project.minecraft_dependency
-        inputs.property "yacl_version", project.yacl_version
-        filesMatching("fabric.mod.json") {
-            expand "version": project.version,
-                    "minecraft_dependency": project.minecraft_dependency,
-                    "minecraft_version": project.minecraft_version,
-                    "loader_version": project.loader_version,
-                    "loader_min": project.loader_min,
-                    "yacl_version": project.yacl_version,
-                    "mod_name": project.mod_name,
-                    "mod_description": project.mod_description,
-                    "mod_author": project.mod_author,
-                    "mod_homepage": project.mod_homepage,
-                    "mod_sources": project.mod_sources,
-                    "mod_issues": project.mod_issues
-        }
-    } else if (isNeoForge) {
-        exclude "fabric.mod.json"
-        exclude "META-INF/mods.toml"
-        inputs.property "neoforge_version", project.neoforge_version
-        inputs.property "minecraft_dependency", project.minecraft_dependency
-        filesMatching("META-INF/neoforge.mods.toml") {
-            expand "version": project.version,
-                    "minecraft_version": project.minecraft_version,
-                    "neoforge_version": project.neoforge_version,
-                    "minecraft_dependency": project.minecraft_dependency,
-                    "mod_name": project.mod_name,
-                    "mod_description": project.mod_description,
-                    "mod_author": project.mod_author,
-                    "mod_homepage": project.mod_homepage,
-                    "mod_sources": project.mod_sources,
-                    "mod_issues": project.mod_issues
-        }
-    } else if (isForge) {
-        exclude "fabric.mod.json"
-        exclude "META-INF/neoforge.mods.toml"
-        inputs.property "forge_version", project.forge_version
-        inputs.property "minecraft_dependency", project.minecraft_dependency
-        filesMatching("META-INF/mods.toml") {
-            expand "version": project.version,
-                    "minecraft_version": project.minecraft_version,
-                    "forge_version": project.forge_version,
-                    "minecraft_dependency": project.minecraft_dependency,
-                    "mod_name": project.mod_name,
-                    "mod_description": project.mod_description,
-                    "mod_author": project.mod_author,
-                    "mod_homepage": project.mod_homepage,
-                    "mod_sources": project.mod_sources,
-                    "mod_issues": project.mod_issues
-        }
-    }
+    exclude(["fabric.mod.json", "META-INF/neoforge.mods.toml", "META-INF/mods.toml"] - metadataFile)
+    filesMatching(metadataFile) { expand props }
 }
 
 def targetJavaVersion = dependencyVersions[nodeName]?.java ?: 25
@@ -324,7 +278,6 @@ if (project.hasProperty('stonecutter')) {
         modLoaders.add(loader)
 
         def loaderName = isFabric ? "Fabric" : (isForge ? "Forge" : "NeoForge")
-        def displayMc = project.minecraft_version == "26.4.1" ? "26.4" : (project.minecraft_version == "26.1.2" ? "26.1" : project.minecraft_version)
         displayName = "[${loaderName} ${displayMc}] v${project.version}"
 
         def publishMcVersions = [project.minecraft_version]

@@ -142,7 +142,7 @@ public abstract class HudMixin {
         return SpatialGUIAPI.isActive() ? 0 : original;
     }
 
-    @WrapWithCondition(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/ChatComponent;render(Lnet/minecraft/client/gui/GuiGraphics;III)V"))
+    @WrapWithCondition(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/ChatComponent;render(Lnet/minecraft/client/gui/GuiGraphicsExtractor;III)V"))
     private boolean spatialGUI$hideChat(ChatComponent chat, GuiGraphicsExtractor graphics, int tickCount, int mouseX, int mouseY) {
         return !SpatialGUIClient.shouldHideChat();
     }
