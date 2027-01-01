@@ -108,7 +108,15 @@ public final class RenderUtil {
         return (float) Math.pow(ratio, power);
     }
 
-    public static ScreenTransformConfig getScreenTransformConfig(boolean isFirstPerson, boolean settled) {
+    public static ScreenTransformConfig getScreenTransformConfig(boolean isFirstPerson) {
+        return createScreenTransformConfig(isFirstPerson, false);
+    }
+
+    public static ScreenTransformConfig getSettledScreenTransformConfig(boolean isFirstPerson) {
+        return createScreenTransformConfig(isFirstPerson, true);
+    }
+
+    private static ScreenTransformConfig createScreenTransformConfig(boolean isFirstPerson, boolean settled) {
         float fovMultiplier = calculateFovScaleMultiplier(ConfigManager.config().autoScaleByFov, settled);
 
         if (isFirstPerson) {

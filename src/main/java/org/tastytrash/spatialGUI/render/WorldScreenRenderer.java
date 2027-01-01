@@ -187,7 +187,9 @@ public class WorldScreenRenderer {
         float yawRadians = (float) Math.toRadians(yaw);
         float pitchRadians = (float) Math.toRadians(pitch);
 
-        RenderUtil.ScreenTransformConfig config = RenderUtil.getScreenTransformConfig(isFirstPerson, settled);
+        RenderUtil.ScreenTransformConfig config = settled
+                ? RenderUtil.getSettledScreenTransformConfig(isFirstPerson)
+                : RenderUtil.getScreenTransformConfig(isFirstPerson);
 
         double lookX = -Math.sin(yawRadians) * Math.cos(pitchRadians);
         double lookY = -Math.sin(pitchRadians);
@@ -576,7 +578,7 @@ public class WorldScreenRenderer {
         /*SCREEN_BUFFER.upload();
         StagedVertexBuffer.ExecuteInfo info = SCREEN_BUFFER.getExecuteInfo(draw);
         if (info != null) {
-            drawScreenMesh(info, texture);
+            drawScreenQuad(info, texture);
             if (overlayDraw != null) {
                 StagedVertexBuffer.ExecuteInfo overlayInfo = SCREEN_BUFFER.getExecuteInfo(overlayDraw);
                 if (overlayInfo != null) {
@@ -589,13 +591,13 @@ public class WorldScreenRenderer {
         MeshData meshData = buffer.build();
         if (meshData != null) {
             try (meshData) {
-                drawScreenMesh(meshData, texture);
+                drawScreenQuad(meshData, texture);
             }
         }
         //?} else if 1.21.1 {
-        /*drawScreenMesh(buffer.buildOrThrow(), texture);
+        /*drawScreenQuad(buffer.buildOrThrow(), texture);
          *///?} else {
-        /*drawScreenMesh(buffer.end(), texture);
+        /*drawScreenQuad(buffer.end(), texture);
          *///?}
 
         //? if <26.2 {
@@ -691,7 +693,7 @@ public class WorldScreenRenderer {
     //?}
 
     //? if >=26.2 {
-    /*private void drawScreenMesh(StagedVertexBuffer.ExecuteInfo info, GpuTextureView texture) {
+    /*private void drawScreenQuad(StagedVertexBuffer.ExecuteInfo info, GpuTextureView texture) {
         var output = Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTextureView();
         if (output == null) {
             return;
@@ -779,7 +781,7 @@ public class WorldScreenRenderer {
         }
     }
     *///?} else if >1.21.1 {
-    private void drawScreenMesh(MeshData meshData, GpuTextureView texture) {
+    private void drawScreenQuad(MeshData meshData, GpuTextureView texture) {
         RenderTarget mainTarget = Minecraft.getInstance().getMainRenderTarget();
         var output = mainTarget.getColorTextureView();
         if (output == null) {
@@ -863,9 +865,9 @@ public class WorldScreenRenderer {
     }
     //?} else {
     /*//? if 1.21.1 {
-    /^private void drawScreenMesh(MeshData mesh, int textureId) {
+    /^private void drawScreenQuad(MeshData mesh, int textureId) {
     ^///?} else {
-    private void drawScreenMesh(BufferBuilder.RenderedBuffer mesh, int textureId) {
+    private void drawScreenQuad(BufferBuilder.RenderedBuffer mesh, int textureId) {
     //?}
         float opacity = passAlpha == 1f ? getFadeAlpha() : passAlpha;
         int filter = ConfigManager.config().useLinearFiltering ? GL11.GL_LINEAR : GL11.GL_NEAREST;
